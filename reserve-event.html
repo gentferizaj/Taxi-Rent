@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reserve an Event – CityRide</title>
+    <meta name="description"
+        content="Book CityRide for your special events. Premium transportation for weddings, corporate events, and more." />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="reservation.css" />
+    <style>
+        .page-header {
+            background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+        }
+
+        .page-header h1 span {
+            color: #FFD700;
+        }
+
+        .section-tag {
+            background: rgba(218, 165, 32, 0.1);
+            color: #FFD700;
+            border-color: rgba(218, 165, 32, 0.3);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #FFD700 0%, #B8860B 100%);
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 8px 30px rgba(184, 134, 11, 0.4);
+        }
+
+        .form-control:focus {
+            border-color: #FFD700;
+            background: rgba(218, 165, 32, 0.05);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="nav-logo">
+            <div class="logo-icon">🚕</div>
+            <span class="logo-text">City<span>Ride</span></span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html" data-en="Home" data-sq="Ballina">Home</a></li>
+            <li><a href="availability.html" data-en="Availability" data-sq="Disponueshmëria">Availability</a></li>
+            <li><a href="reservation.html" data-en="Reserve" data-sq="Rezervo">Reserve</a></li>
+            <li><a href="reserve-event.html" class="active nav-event-link" data-en="Event" data-sq="Ngjarje">Event</a>
+            </li>
+            <li><a href="admin.html" class="nav-cta" data-en="Admin Panel" data-sq="Paneli Admin">Admin Panel</a></li>
+        </ul>
+        <!-- LANGUAGE SWITCH -->
+        <div class="lang-switch">
+            <button class="lang-btn active" onclick="setLang('en')">EN</button>
+            <span class="lang-divider">|</span>
+            <button class="lang-btn" onclick="setLang('sq')">SQ</button>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Open menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- TOAST -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- PAGE HEADER -->
+    <header class="page-header">
+        <div class="page-header-content">
+            <div class="section-tag" data-en="📅 Event Planning" data-sq="📅 Organizimi i Ngjarjeve">📅 Event Planning
+            </div>
+            <h1 data-en="Reserve an <span>Event</span>" data-sq="Rezervo një <span>Ngjarje</span>">Reserve an
+                <span>Event</span>
+            </h1>
+            <p data-en="Premium transportation for your special day. Weddings, galas, and corporate events handled with care."
+                data-sq="Transport premium për ditën tuaj të veçantë. Dasma, gala dhe ngjarje korporative të trajtuara me kujdes.">
+                Premium transportation for your special day. Weddings, galas, and corporate events handled with care.
+            </p>
+        </div>
+    </header>
+
+    <!-- RESERVATION FORM -->
+    <main class="section">
+        <div class="container">
+            <div class="reservation-layout">
+
+                <!-- SIDEBAR -->
+                <div class="reservation-sidebar">
+                    <div class="trust-card card">
+                        <div class="selected-taxi-header">
+                            <span class="section-tag" style="margin:0" data-en="Event Special"
+                                data-sq="Speciale për Ngjarje">Event Special</span>
+                        </div>
+                        <div style="margin-top: 15px;">
+                            <h4 style="color: #FFD700; margin-bottom: 10px;" data-en="🌟 Premium Experience"
+                                data-sq="🌟 Përvojë Premium">🌟 Premium Experience</h4>
+                            <p style="font-size: 14px; opacity: 0.7; line-height: 1.6;"
+                                data-en="Our event service provides top-tier vehicles and professional chauffeurs dedicated to your schedule. We'll contact you to confirm the pickup details and fleet requirements."
+                                data-sq="Shërbimi ynë i ngjarjeve ofron automjete të nivelit të lartë dhe shoferë profesionistë të përkushtuar ndaj orarit tuaj. Ne do t'ju kontaktojmë për të konfirmuar detajet e marrjes dhe kërkesat e flotës.">
+                                Our event service provides top-tier vehicles and professional chauffeurs dedicated to
+                                your schedule.
+                                We'll contact you to confirm the pickup details and fleet requirements.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="trust-card card">
+                        <h4 data-en="🔒 Event Guarantee" data-sq="🔒 Garancia për Ngjarje">🔒 Event Guarantee</h4>
+                        <ul class="trust-list">
+                            <li data-en="✅ Priority scheduling" data-sq="✅ Planifikim prioritar">✅ Priority scheduling
+                            </li>
+                            <li data-en="✅ Professional chauffeurs" data-sq="✅ Shoferë profesionistë">✅ Professional
+                                chauffeurs</li>
+                            <li data-en="✅ Fleet coordination" data-sq="✅ Koordinimi i flotës">✅ Fleet coordination</li>
+                            <li data-en="✅ Fixed event pricing" data-sq="✅ Çmime fikse për ngjarje">✅ Fixed event
+                                pricing</li>
+                            <li data-en="✅ 24/7 Event support" data-sq="✅ Mbështetje 24/7 për ngjarje">✅ 24/7 Event
+                                support</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- FORM -->
+                <div class="reservation-form-wrap">
+                    <form class="reservation-form card" id="eventForm" novalidate>
+                        <h2 class="form-title" data-en="Event Booking Details"
+                            data-sq="Detajet e Rezervimit të Ngjarjes">Event Booking Details</h2>
+                        <p class="form-desc"
+                            data-en="Please provide your details so we can organize the perfect transport for you."
+                            data-sq="Ju lutem jepni detajet tuaja në mënyrë që të organizojmë transportin e përsosur për ju.">
+                            Please provide your details so we can organize the perfect transport for
+                            you.</p>
+
+                        <div class="form-fields">
+                            <div class="grid-2">
+                                <div class="form-group">
+                                    <label for="firstNameInput"
+                                        data-en="👤 First Name <span class='required-star'>*</span>"
+                                        data-sq="👤 Emri <span class='required-star'>*</span>">👤 First Name <span
+                                            class="required-star">*</span></label>
+                                    <input type="text" id="firstNameInput" class="form-control" placeholder="John"
+                                        data-en-placeholder="John" data-sq-placeholder="p.sh. Filan" required />
+                                    <div class="form-error" id="firstNameError" data-en="Required" data-sq="Kërkohet">
+                                        Required</div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lastNameInput"
+                                        data-en="👤 Last Name <span class='required-star'>*</span>"
+                                        data-sq="👤 Mbiemri <span class='required-star'>*</span>">👤 Last Name <span
+                                            class="required-star">*</span></label>
+                                    <input type="text" id="lastNameInput" class="form-control" placeholder="Doe"
+                                        data-en-placeholder="Doe" data-sq-placeholder="p.sh. Fisteku" required />
+                                    <div class="form-error" id="lastNameError" data-en="Required" data-sq="Kërkohet">
+                                        Required</div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phoneInput" data-en="📞 Phone Number <span class='required-star'>*</span>"
+                                    data-sq="📞 Numri i Telefonit <span class='required-star'>*</span>">📞 Phone Number
+                                    <span class="required-star">*</span></label>
+                                <input type="tel" id="phoneInput" class="form-control" placeholder="+1 (555) 123-4567"
+                                    data-en-placeholder="+1 (555) 123-4567" data-sq-placeholder="+383 (44) 123-456"
+                                    required />
+                                <div class="form-error" id="phoneError" data-en="Invalid phone number"
+                                    data-sq="Numër telefoni i pavlefshëm">Invalid phone number</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="dateInput" data-en="📅 Reservation Day <span class='required-star'>*</span>"
+                                    data-sq="📅 Dita e Rezervimit <span class='required-star'>*</span>">📅 Reservation
+                                    Day <span class="required-star">*</span></label>
+                                <input type="date" id="dateInput" class="form-control" required />
+                                <div class="form-error" id="dateError" data-en="Please select a date"
+                                    data-sq="Ju lutem zgjedhni një datë">Please select a date</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="destinationInput"
+                                    data-en="📍 Where is your destination? <span class='required-star'>*</span>"
+                                    data-sq="📍 Ku është destinacioni juaj? <span class='required-star'>*</span>">📍
+                                    Where is your destination? <span class="required-star">*</span></label>
+                                <input type="text" id="destinationInput" class="form-control"
+                                    placeholder="e.g. Grand Ballroom, Downtown"
+                                    data-en-placeholder="e.g. Grand Ballroom, Downtown"
+                                    data-sq-placeholder="p.sh. Salla e Madhe, Qendër" required />
+                                <div class="form-error" id="destinationError" data-en="Required" data-sq="Kërkohet">
+                                    Required</div>
+                            </div>
+                        </div>
+
+                        <div class="form-divider"></div>
+
+                        <button type="submit" class="btn btn-primary w-full btn-lg" id="submitBtn">
+                            <span>📅</span> <span data-en="Confirm Event Request"
+                                data-sq="Konfirmo Kërkesën e Ngjarjes">Confirm Event Request</span>
+                        </button>
+
+                        <p class="form-note"
+                            data-en="One of our event managers will call you to discuss the final pickup location and group size."
+                            data-sq="Një nga menaxherët tanë të ngjarjeve do t'ju telefonojë për të diskutuar lokacionin final të marrjes dhe madhësinë e grupit.">
+                            One of our event managers will call you to discuss the final pickup
+                            location and group size.</p>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- SUCCESS MODAL -->
+    <div class="modal-backdrop" id="successModal" style="display:none">
+        <div class="modal-box">
+            <div class="modal-icon">✨</div>
+            <h2 data-en="Event Request Received!" data-sq="Kërkesa për Ngjarje u Pranua!">Event Request Received!</h2>
+            <p data-en="Our team has received your request. We will call you shortly to finalize the pickup location and details."
+                data-sq="Ekipi ynë ka pranuar kërkesën tuaj. Ne do t'ju telefonojmë së shpejti për të finalizuar lokacionin dhe detajet.">
+                Our team has received your request. We will call you shortly to finalize the pickup location and
+                details.
+            </p>
+            <div class="modal-details" id="modalDetails">
+                <!-- Filled by JS -->
+            </div>
+            <div class="modal-actions">
+                <a href="index.html" class="btn btn-primary w-full" data-en="Back to Home"
+                    data-sq="Kthehu në Ballinë">Back to Home</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <span class="logo-text">City<span>Ride</span></span>
+                    <p data-en="Your trusted city taxi partner since 2010. Fast, safe, and always reliable."
+                        data-sq="Partneri juaj i besueshëm i taksive në qytet që nga viti 2010. I shpejtë, i sigurt dhe gjithmonë i besueshëm.">
+                        Your trusted city taxi partner since 2010.</p>
+                </div>
+                <!-- ... other footer cols (consistent across site) ... -->
+                <div class="footer-col">
+                    <h4 data-en="Quick Links" data-sq="Linqe të Shpejta">Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html" data-en="Home" data-sq="Ballina">Home</a></li>
+                        <li><a href="availability.html" data-en="Taxi Availability"
+                                data-sq="Disponueshmëria e Taksive">Taxi Availability</a></li>
+                        <li><a href="reservation.html" data-en="Make a Reservation" data-sq="Bëj një Rezervim">Make a
+                                Reservation</a></li>
+                        <li><a href="admin.html" data-en="Admin Dashboard" data-sq="Paneli i Adminit">Admin
+                                Dashboard</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 data-en="Contact" data-sq="Kontakt">Contact</h4>
+                    <ul>
+                        <li><a href="tel:+15551234567">📞 +1 (555) 123-4567</a></li>
+                        <li><a href="mailto:info@cityride.com">✉️ info@cityride.com</a></li>
+                        <li><a href="#" data-en="📍 123 Main Street, Downtown"
+                                data-sq="📍 Rruga Kryesore 123, Qendër">📍 123 Main Street, Downtown</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-en="© 2024 CityRide Taxi. All rights reserved."
+                    data-sq="© 2024 CityRide Taxi. Të gjitha të drejtat e rezervuara.">© 2024 CityRide Taxi. All rights
+                    reserved.</p>
+                <p data-en="Built with ❤️ for your city" data-sq="Ndërtuar me ❤️ për qytetin tuaj">Built with ❤️ for
+                    your city</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI CHAT WIDGET -->
+    <button class="ai-chat-toggle" id="aiChatToggle" aria-label="Open AI assistant">
+        <span class="chat-open-icon">🤖</span>
+        <span class="chat-close-icon">✕</span>
+    </button>
+    <div class="ai-chat-widget" id="aiChatWidget">
+        <div class="ai-chat-header">
+            <div class="ai-avatar">🤖</div>
+            <div class="ai-chat-header-info">
+                <h3 data-en="Max – CityRide AI" data-sq="Max – CityRide AI">Max – CityRide AI</h3>
+                <p data-en="Online · Ready to help" data-sq="Online · Gati për të ndihmuar">Online · Ready to help</p>
+            </div>
+        </div>
+        <div class="ai-messages" id="aiMessages"></div>
+        <div class="ai-chat-input">
+            <input type="text" id="aiInput" placeholder="Type your message…" data-en-placeholder="Type your message…"
+                data-sq-placeholder="Shkruani mesazhin tuaj…" autocomplete="off" />
+            <button class="ai-send-btn" id="aiSendBtn" aria-label="Send">➤</button>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="ai-agent.js"></script>
+    <script src="i18n.js"></script>
+    <script>
+        // Navbar scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 40));
+
+        // Form handling
+        const form = document.getElementById('eventForm');
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const firstName = document.getElementById('firstNameInput').value.trim();
+            const lastName = document.getElementById('lastNameInput').value.trim();
+            const phone = document.getElementById('phoneInput').value.trim();
+            const date = document.getElementById('dateInput').value;
+            const destination = document.getElementById('destinationInput').value.trim();
+
+            let valid = true;
+            if (!firstName) { showError('firstNameInput', 'firstNameError'); valid = false; } else clearError('firstNameInput', 'firstNameError');
+            if (!lastName) { showError('lastNameInput', 'lastNameError'); valid = false; } else clearError('lastNameInput', 'lastNameError');
+            if (!phone || phone.length < 7) { showError('phoneInput', 'phoneError'); valid = false; } else clearError('phoneInput', 'phoneError');
+            if (!date) { showError('dateInput', 'dateError'); valid = false; } else clearError('dateInput', 'dateError');
+            if (!destination) { showError('destinationInput', 'destinationError'); valid = false; } else clearError('destinationInput', 'destinationError');
+
+            if (!valid) return;
+
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            btn.textContent = 'Processing...';
+
+            await new Promise(r => setTimeout(r, 1500));
+
+            const res = DataStore.addEventReservation({
+                firstName,
+                lastName,
+                phone,
+                date,
+                destination,
+                type: 'event'
+            });
+
+            // Show modal
+            const modal = document.getElementById('successModal');
+            const details = document.getElementById('modalDetails');
+            details.innerHTML = `
+                <div class="modal-detail-row"><span>📋 Request ID</span><strong>${res.id}</strong></div>
+                <div class="modal-detail-row"><span>👤 Customer</span><strong>${firstName} ${lastName}</strong></div>
+                <div class="modal-detail-row"><span>📅 Date</span><strong>${date}</strong></div>
+                <div class="modal-detail-row"><span>📍 Destination</span><strong>${destination}</strong></div>
+                <div class="modal-detail-row"><span>📞 Phone</span><strong>${phone}</strong></div>
+            `;
+            modal.style.display = 'flex';
+        });
+
+        function showError(id, errId) {
+            document.getElementById(id).classList.add('error');
+            document.getElementById(errId).style.display = 'block';
+        }
+        function clearError(id, errId) {
+            document.getElementById(id).classList.remove('error');
+            document.getElementById(errId).style.display = 'none';
+        }
+    </script>
+</body>
+
+</html>

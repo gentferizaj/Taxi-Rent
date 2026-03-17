@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reserve a Taxi – CityRide</title>
+    <meta name="description"
+        content="Reserve your CityRide taxi. Enter your phone number and pickup location to confirm your booking." />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="reservation.css" />
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="nav-logo">
+            <div class="logo-icon">🚕</div>
+            <span class="logo-text">City<span>Ride</span></span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html" data-en="Home" data-sq="Ballina">Home</a></li>
+            <li><a href="availability.html" data-en="Availability" data-sq="Disponueshmëria">Availability</a></li>
+            <li><a href="reservation.html" class="active" data-en="Reserve" data-sq="Rezervo">Reserve</a></li>
+            <li><a href="reserve-event.html" class="nav-event-link" data-en="Event" data-sq="Ngjarje">Event</a></li>
+            <li><a href="admin.html" class="nav-cta" data-en="Admin Panel" data-sq="Paneli Admin">Admin Panel</a></li>
+        </ul>
+        <!-- LANGUAGE SWITCH -->
+        <div class="lang-switch">
+            <button class="lang-btn active" onclick="setLang('en')">EN</button>
+            <span class="lang-divider">|</span>
+            <button class="lang-btn" onclick="setLang('sq')">SQ</button>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Open menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- TOAST -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- PAGE HEADER -->
+    <header class="page-header">
+        <div class="page-header-content">
+            <div class="section-tag" data-en="🚖 Quick Booking" data-sq="🚖 Rezervim i Shpejtë">🚖 Quick Booking</div>
+            <h1 data-en="Reserve a <span>Taxi</span>" data-sq="Rezervo një <span>Taksi</span>">Reserve a
+                <span>Taxi</span>
+            </h1>
+            <p data-en="Fill in your details below and your taxi will be confirmed in seconds."
+                data-sq="Plotësoni të dhënat tuaja më poshtë dhe taksia juaj do të konfirmohet në sekonda.">Fill in your
+                details below and your taxi will be confirmed in seconds.</p>
+        </div>
+    </header>
+
+    <!-- RESERVATION FORM -->
+    <main class="section">
+        <div class="container">
+            <div class="reservation-layout">
+
+                <!-- SELECTED TAXI INFO -->
+                <div class="reservation-sidebar">
+                    <div class="selected-taxi-card card" id="selectedTaxiCard">
+                        <div class="selected-taxi-header">
+                            <span class="section-tag" style="margin:0" data-en="Selected Taxi"
+                                data-sq="Taksia e Selektuar">Selected Taxi</span>
+                        </div>
+                        <div id="taxiInfoContent">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+
+                    <div class="trust-card card">
+                        <h4 data-en="🔒 Secure Booking" data-sq="🔒 Rezervim i Sigurt">🔒 Secure Booking</h4>
+                        <ul class="trust-list">
+                            <li data-en="✅ Instant confirmation" data-sq="✅ Konfirmim i menjëhershëm">✅ Instant
+                                confirmation</li>
+                            <li data-en="✅ No payment required upfront" data-sq="✅ Nuk kërkohet pagesë paraprake">✅ No
+                                payment required upfront</li>
+                            <li data-en="✅ Free cancellation" data-sq="✅ Anulim falas">✅ Free cancellation</li>
+                            <li data-en="✅ Professional licensed driver" data-sq="✅ Shofer i licencuar profesionist">✅
+                                Professional licensed driver</li>
+                            <li data-en="✅ Real-time GPS tracking" data-sq="✅ Gjurmim GPS në kohë reale">✅ Real-time GPS
+                                tracking</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- FORM -->
+                <div class="reservation-form-wrap">
+                    <form class="reservation-form card" id="reservationForm" novalidate>
+                        <h2 class="form-title" data-en="Your Booking Details" data-sq="Detajet e Rezervimit Tuaj">Your
+                            Booking Details</h2>
+                        <p class="form-desc" data-en="Both fields are required to confirm your reservation."
+                            data-sq="Të dyja fushat kërkohen për të konfirmuar rezervimin tuaj.">Both fields are
+                            required to confirm your reservation.</p>
+
+                        <div class="form-fields">
+                            <div class="form-group">
+                                <label for="phoneInput" data-en="📞 Phone Number <span class='required-star'>*</span>"
+                                    data-sq="📞 Numri i Telefonit <span class='required-star'>*</span>">📞 Phone Number
+                                    <span class="required-star">*</span></label>
+                                <input type="tel" id="phoneInput" class="form-control" placeholder="+1 (555) 123-4567"
+                                    data-en-placeholder="+1 (555) 123-4567" data-sq-placeholder="+383 (44) 123-456"
+                                    autocomplete="tel" required />
+                                <div class="form-error" id="phoneError" data-en="Please enter a valid phone number"
+                                    data-sq="Ju lutem jepni një numër telefoni të vlefshëm">Please enter a valid phone
+                                    number</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="locationInput"
+                                    data-en="📍 Your Pickup Location <span class='required-star'>*</span>"
+                                    data-sq="📍 Lokacioni i Marrjes <span class='required-star'>*</span>">📍 Your Pickup
+                                    Location <span class="required-star">*</span></label>
+                                <input type="text" id="locationInput" class="form-control"
+                                    placeholder="e.g. 45 Park Avenue, Downtown"
+                                    data-en-placeholder="e.g. 45 Park Avenue, Downtown"
+                                    data-sq-placeholder="p.sh. Rruga Nënë Tereza, Prishtinë"
+                                    autocomplete="street-address" required />
+                                <div class="form-error" id="locationError" data-en="Please enter your pickup location"
+                                    data-sq="Ju lutem jepni lokacionin e marrjes">Please enter your pickup location
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="notesInput" data-en="💬 Notes (optional)"
+                                    data-sq="💬 Shënime (opsionale)">💬 Notes (optional)</label>
+                                <input type="text" id="notesInput" class="form-control"
+                                    placeholder="e.g. I'll be waiting at the front entrance"
+                                    data-en-placeholder="e.g. I'll be waiting at the front entrance"
+                                    data-sq-placeholder="p.sh. Do të pres te hyrja kryesore" />
+                            </div>
+                        </div>
+
+                        <div class="form-divider"></div>
+
+                        <button type="submit" class="btn btn-primary w-full btn-lg" id="submitBtn">
+                            <span id="submitIcon">🚖</span>
+                            <span id="submitText" data-en="Confirm Reservation" data-sq="Konfirmo Rezervimin">Confirm
+                                Reservation</span>
+                        </button>
+
+                        <p class="form-note"
+                            data-en="By confirming, you agree to our terms of service. A confirmation will be sent to your phone."
+                            data-sq="Duke konfirmuar, ju pajtoheni me kushtet tona të shërbimit. Një konfirmim do të dërgohet në telefonin tuaj.">
+                            By confirming, you agree to our terms of service. A confirmation will be
+                            sent to your phone.</p>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- SUCCESS MODAL -->
+    <div class="modal-backdrop" id="successModal" style="display:none">
+        <div class="modal-box">
+            <div class="modal-icon">🎉</div>
+            <h2 data-en="Reservation Confirmed!" data-sq="Rezervimi u Konfirmua!">Reservation Confirmed!</h2>
+            <p data-en="Your taxi is on the way. Here are your booking details:"
+                data-sq="Taksia juaj është në rrugë e sipër. Këtu janë detajet e rezervimit tuaj:">Your taxi is on the
+                way. Here are your booking details:</p>
+            <div class="modal-details" id="modalDetails">
+                <!-- Filled by JS -->
+            </div>
+            <div class="modal-actions">
+                <a href="availability.html" class="btn btn-dark w-full" data-en="View All Taxis"
+                    data-sq="Shiko të Gjitha Taksitë">View All Taxis</a>
+                <a href="index.html" class="btn btn-primary w-full" data-en="Back to Home"
+                    data-sq="Kthehu në Ballinë">Back to Home</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <span class="logo-text">City<span>Ride</span></span>
+                    <p data-en="Your trusted city taxi partner since 2010. Fast, safe, and always reliable."
+                        data-sq="Partneri juaj i besueshëm i taksive në qytet që nga viti 2010. I shpejtë, i sigurt dhe gjithmonë i besueshëm.">
+                        Your trusted city taxi partner since 2010.</p>
+                </div>
+                <div class="footer-col">
+                    <h4 data-en="Quick Links" data-sq="Linqe të Shpejta">Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html" data-en="Home" data-sq="Ballina">Home</a></li>
+                        <li><a href="availability.html" data-en="Taxi Availability"
+                                data-sq="Disponueshmëria e Taksive">Taxi Availability</a></li>
+                        <li><a href="reservation.html" data-en="Make a Reservation" data-sq="Bëj një Rezervim">Make a
+                                Reservation</a></li>
+                        <li><a href="admin.html" data-en="Admin Dashboard" data-sq="Paneli i Adminit">Admin
+                                Dashboard</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 data-en="Contact" data-sq="Kontakt">Contact</h4>
+                    <ul>
+                        <li><a href="tel:+15551234567">📞 +1 (555) 123-4567</a></li>
+                        <li><a href="mailto:info@cityride.com">✉️ info@cityride.com</a></li>
+                        <li><a href="#" data-en="📍 123 Main Street, Downtown"
+                                data-sq="📍 Rruga Kryesore 123, Qendër">📍 123 Main Street, Downtown</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-en="© 2024 CityRide Taxi. All rights reserved."
+                    data-sq="© 2024 CityRide Taxi. Të gjitha të drejtat e rezervuara.">© 2024 CityRide Taxi. All rights
+                    reserved.</p>
+                <p data-en="Built with ❤️ for your city" data-sq="Ndërtuar me ❤️ për qytetin tuaj">Built with ❤️ for
+                    your city</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI CHAT WIDGET -->
+    <button class="ai-chat-toggle" id="aiChatToggle" aria-label="Open AI assistant">
+        <span class="chat-open-icon">🤖</span>
+        <span class="chat-close-icon">✕</span>
+    </button>
+    <div class="ai-chat-widget" id="aiChatWidget">
+        <div class="ai-chat-header">
+            <div class="ai-avatar">🤖</div>
+            <div class="ai-chat-header-info">
+                <h3 data-en="Max – CityRide AI" data-sq="Max – CityRide AI">Max – CityRide AI</h3>
+                <p data-en="Online · Ready to help" data-sq="Online · Gati për të ndihmuar">Online · Ready to help</p>
+            </div>
+        </div>
+        <div class="ai-messages" id="aiMessages"></div>
+        <div class="ai-chat-input">
+            <input type="text" id="aiInput" placeholder="Type your message…" data-en-placeholder="Type your message…"
+                data-sq-placeholder="Shkruani mesazhin tuaj…" autocomplete="off" />
+            <button class="ai-send-btn" id="aiSendBtn" aria-label="Send">➤</button>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="ai-agent.js"></script>
+    <script src="i18n.js"></script>
+    <script>
+        // Navbar
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 40));
+        document.getElementById('hamburger').addEventListener('click', () =>
+            document.getElementById('navLinks').classList.toggle('open'));
+
+        // Get taxi from URL
+        const params = new URLSearchParams(window.location.search);
+        const preselectedTaxiId = params.get('taxi');
+        const preEta = params.get('eta');
+        let selectedTaxi = null;
+
+        function renderTaxiInfo() {
+            const lang = localStorage.getItem('preferredLang') || 'en';
+            const content = document.getElementById('taxiInfoContent');
+            if (preselectedTaxiId) {
+                selectedTaxi = DataStore.getTaxiById(preselectedTaxiId);
+            }
+
+            if (selectedTaxi) {
+                const isAvail = selectedTaxi.status === 'available';
+                const statusText = isAvail
+                    ? (lang === 'sq' ? 'Në Disponim Tani' : 'Available Now')
+                    : (lang === 'sq' ? `E Zënë · ${preEta || selectedTaxi.etaMinutes} min ETA` : `Busy · ${preEta || selectedTaxi.etaMinutes} min ETA`);
+
+                const browseText = lang === 'sq'
+                    ? `Mund të zgjidhni çdo taksi të lirë duke vizituar <a href="availability.html" style="color:var(--yellow)">faqen e disponueshmërisë</a>.`
+                    : `You can also choose any available taxi by visiting <a href="availability.html" style="color:var(--yellow)">the availability page</a>.`;
+
+                content.innerHTML = `
+                  <div class="taxi-preview">
+                    <div class="taxi-preview-icon">🚕</div>
+                    <div class="taxi-preview-details">
+                      <div class="taxi-preview-id">${selectedTaxi.id}</div>
+                      <div class="taxi-preview-driver">👤 ${selectedTaxi.driver}</div>
+                      <span class="badge badge-${selectedTaxi.status}" style="margin-top:6px">
+                        ${statusText}
+                      </span>
+                    </div>
+                  </div>
+                  <div class="taxi-preview-location">
+                    <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(selectedTaxi.location)}"
+                       target="_blank" class="location-link">
+                      <span>📍</span> ${selectedTaxi.location} <span style="margin-left:auto;opacity:0.5;font-size:12px">↗</span>
+                    </a>
+                  </div>
+                  <p style="font-size:12px;color:rgba(255,255,255,0.35);margin-top:8px">
+                    ${browseText}
+                  </p>
+                `;
+            } else {
+                const noTaxiTitle = lang === 'sq' ? 'Asnjë taksi e selektuar' : 'No taxi selected';
+                const noTaxiDesc = lang === 'sq'
+                    ? 'Nuk keni zgjedhur një taksi specifike. Sistemi ynë do t\'ju caktojë automatikisht taksinë më të afërt të lirë kur të dërgoni kërkesën.'
+                    : 'No specific taxi selected. Our system will automatically assign you the nearest available taxi when you submit.';
+                const browseBtn = lang === 'sq' ? 'Shfleto Taksitë e Lira' : 'Browse Available Taxis';
+
+                content.innerHTML = `
+                  <div class="no-taxi-selected">
+                    <div style="font-size:36px;margin-bottom:12px">🚕</div>
+                    <p style="font-size:14px;color:rgba(255,255,255,0.55);line-height:1.7">
+                      ${noTaxiDesc}
+                    </p>
+                    <a href="availability.html" class="btn btn-outline-yellow btn-sm" style="margin-top:16px;display:inline-flex">
+                      ${browseBtn}
+                    </a>
+                  </div>
+                `;
+            }
+        }
+
+        renderTaxiInfo();
+        window.addEventListener('languageChanged', renderTaxiInfo);
+
+        // Validation
+        function validatePhone(val) {
+            const cleaned = val.replace(/[\s\-\(\)\.]/g, '');
+            return /^\+?[\d]{7,15}$/.test(cleaned);
+        }
+
+        function validateLocation(val) {
+            return val.trim().length >= 4;
+        }
+
+        function showError(inputId, errorId) {
+            document.getElementById(inputId).classList.add('error');
+            document.getElementById(errorId).classList.add('show');
+        }
+
+        function clearError(inputId, errorId) {
+            document.getElementById(inputId).classList.remove('error');
+            document.getElementById(errorId).classList.remove('show');
+        }
+
+        // Live validation
+        document.getElementById('phoneInput').addEventListener('input', function () {
+            if (validatePhone(this.value)) clearError('phoneInput', 'phoneError');
+        });
+        document.getElementById('locationInput').addEventListener('input', function () {
+            if (validateLocation(this.value)) clearError('locationInput', 'locationError');
+        });
+
+        // Form submit
+        document.getElementById('reservationForm').addEventListener('submit', async function (e) {
+            const lang = localStorage.getItem('preferredLang') || 'en';
+            e.preventDefault();
+            const phone = document.getElementById('phoneInput').value;
+            const location = document.getElementById('locationInput').value;
+            const notes = document.getElementById('notesInput').value;
+
+            let valid = true;
+            if (!validatePhone(phone)) { showError('phoneInput', 'phoneError'); valid = false; }
+            if (!validateLocation(location)) { showError('locationInput', 'locationError'); valid = false; }
+            if (!valid) return;
+
+            // Loading state
+            const btn = document.getElementById('submitBtn');
+            const icon = document.getElementById('submitIcon');
+            const text = document.getElementById('submitText');
+            btn.disabled = true;
+            icon.textContent = '⏳';
+            text.textContent = (lang === 'sq' ? 'Duke konfirmuar...' : 'Confirming...');
+
+            await new Promise(r => setTimeout(r, 1200));
+
+            // Find taxi to assign
+            let taxiToAssign = selectedTaxi;
+            if (!taxiToAssign || taxiToAssign.status === 'busy') {
+                const available = DataStore.getAvailableTaxis();
+                taxiToAssign = available[0] || null;
+            }
+
+            const res = DataStore.addReservation({
+                taxiId: taxiToAssign ? taxiToAssign.id : null,
+                taxiDriver: taxiToAssign ? taxiToAssign.driver : 'To be assigned',
+                phone: phone.trim(),
+                pickup: location.trim(),
+                notes: notes.trim(),
+                source: 'Website Form',
+            });
+
+            // Show success modal
+            const modal = document.getElementById('successModal');
+            const details = document.getElementById('modalDetails');
+
+            const labels = {
+                id: lang === 'sq' ? '📋 ID e Rezervimit' : '📋 Booking ID',
+                taxi: lang === 'sq' ? '🚖 Taksi' : '🚖 Taxi',
+                driver: lang === 'sq' ? '👤 Shoferi' : '👤 Driver',
+                pickup: lang === 'sq' ? '📍 Marrja' : '📍 Pickup',
+                phone: lang === 'sq' ? '📞 Telefoni' : '📞 Phone',
+                eta: lang === 'sq' ? '⏱ Përllogaritja' : '⏱ ETA',
+                beingAssigned: lang === 'sq' ? 'Duke u caktuar' : 'Being assigned'
+            };
+
+            details.innerHTML = `
+                <div class="modal-detail-row"><span>${labels.id}</span><strong>${res.id}</strong></div>
+                <div class="modal-detail-row"><span>${labels.taxi}</span><strong>${taxiToAssign ? taxiToAssign.id : labels.beingAssigned}</strong></div>
+                <div class="modal-detail-row"><span>${labels.driver}</span><strong>${taxiToAssign ? taxiToAssign.driver : labels.beingAssigned}</strong></div>
+                <div class="modal-detail-row"><span>${labels.pickup}</span><strong>${location}</strong></div>
+                <div class="modal-detail-row"><span>${labels.phone}</span><strong>${phone}</strong></div>
+                <div class="modal-detail-row"><span>${labels.eta}</span><strong>~5-12 minutes</strong></div>
+            `;
+            modal.style.display = 'flex';
+
+            btn.disabled = false;
+            icon.textContent = '🚖';
+            text.textContent = (lang === 'sq' ? 'Konfirmo Rezervimin' : 'Confirm Reservation');
+        });
+
+        // Toast helper
+        function showToast(msg, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `<span>${type === 'success' ? '✅' : '❌'}</span> ${msg}`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3500);
+        }
+    </script>
+</body>
+
+</html>

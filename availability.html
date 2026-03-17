@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Taxi Availability – CityRide</title>
+    <meta name="description"
+        content="See the live availability of all CityRide taxis. Find which taxis are free or busy and reserve yours in seconds." />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="availability.css" />
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="nav-logo">
+            <div class="logo-icon">🚕</div>
+            <span class="logo-text">City<span>Ride</span></span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html" data-en="Home" data-sq="Ballina">Home</a></li>
+            <li><a href="availability.html" class="active" data-en="Availability"
+                    data-sq="Disponueshmëria">Availability</a></li>
+            <li><a href="reservation.html" data-en="Reserve" data-sq="Rezervo">Reserve</a></li>
+            <li><a href="reserve-event.html" class="nav-event-link" data-en="Event" data-sq="Ngjarje">Event</a></li>
+            <li><a href="admin.html" class="nav-cta" data-en="Admin Panel" data-sq="Paneli Admin">Admin Panel</a></li>
+        </ul>
+        <!-- LANGUAGE SWITCH -->
+        <div class="lang-switch">
+            <button class="lang-btn active" onclick="setLang('en')">EN</button>
+            <span class="lang-divider">|</span>
+            <button class="lang-btn" onclick="setLang('sq')">SQ</button>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Open menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- TOAST -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- PAGE HEADER -->
+    <header class="page-header">
+        <div class="page-header-content">
+            <div class="section-tag" data-en="🔴 Live Updates" data-sq="🔴 Përditësime Live">🔴 Live Updates</div>
+            <h1 data-en="Taxi <span>Availability</span>" data-sq="Disponueshmëria e <span>Taksive</span>">Taxi
+                <span>Availability</span>
+            </h1>
+            <p data-en="Real-time fleet status. See all taxis, their locations, and current status — updated live."
+                data-sq="Statusi i flotës në kohë reale. Shihni të gjitha taksitë, lokacionet e tyre dhe statusin aktual — përditësuar live.">
+                Real-time fleet status. See all taxis, their locations, and current status — updated live.</p>
+        </div>
+    </header>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar">
+        <div class="container">
+            <div class="filter-bar-inner">
+                <div class="filter-stats" id="filterStats">
+                    <span class="fstat"><span class="fstat-val" id="statAvail">—</span> <span data-en="Available"
+                            data-sq="Në Disponim">Available</span></span>
+                    <span class="fstat-divider">|</span>
+                    <span class="fstat"><span class="fstat-val" id="statBusy">—</span> <span data-en="Busy"
+                            data-sq="E Zënë">Busy</span></span>
+                    <span class="fstat-divider">|</span>
+                    <span class="fstat"><span class="fstat-val" id="statTotal">—</span> <span data-en="Total"
+                            data-sq="Gjithsej">Total</span></span>
+                </div>
+                <div class="filter-controls">
+                    <button class="filter-btn active" id="filterAll" data-filter="all" data-en="All Taxis"
+                        data-sq="Të Gjitha">All Taxis</button>
+                    <button class="filter-btn" id="filterAvail" data-filter="available" data-en="Available"
+                        data-sq="Në Disponim">Available</button>
+                    <button class="filter-btn" id="filterBusy" data-filter="busy" data-en="Busy"
+                        data-sq="Të Zëna">Busy</button>
+                </div>
+                <button class="btn btn-sm btn-dark" id="refreshBtn">
+                    <span id="refreshIcon">↻</span> <span data-en="Refresh" data-sq="Rifresko">Refresh</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAXI LIST -->
+    <main class="section">
+        <div class="container">
+            <div class="taxi-grid" id="taxiGrid">
+                <!-- Taxis rendered by JS -->
+            </div>
+            <div class="no-taxis" id="noTaxis" style="display:none">
+                <div class="no-taxis-icon">🚕</div>
+                <h3 data-en="No Taxis Found" data-sq="Nuk u Gjet asnjë Taksi">No Taxis Found</h3>
+                <p data-en="No taxis match the current filter. Try switching to 'All Taxis'."
+                    data-sq="Asnjë taksi nuk përputhet me filtrin aktual. Provoni të kaloni në 'Të Gjitha'.">No taxis
+                    match the current filter. Try switching to "All Taxis".</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <span class="logo-text">City<span>Ride</span></span>
+                    <p data-en="Your trusted city taxi partner since 2010. Fast, safe, and always reliable."
+                        data-sq="Partneri juaj i besueshëm i taksive në qytet që nga viti 2010. I shpejtë, i sigurt dhe gjithmonë i besueshëm.">
+                        Your trusted city taxi partner since 2010. Fast, safe, and always reliable.</p>
+                </div>
+                <div class="footer-col">
+                    <h4 data-en="Quick Links" data-sq="Linqe të Shpejta">Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html" data-en="Home" data-sq="Ballina">Home</a></li>
+                        <li><a href="availability.html" data-en="Taxi Availability"
+                                data-sq="Disponueshmëria e Taksive">Taxi Availability</a></li>
+                        <li><a href="reservation.html" data-en="Make a Reservation" data-sq="Bëj një Rezervim">Make a
+                                Reservation</a></li>
+                        <li><a href="admin.html" data-en="Admin Dashboard" data-sq="Paneli i Adminit">Admin
+                                Dashboard</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 data-en="Contact" data-sq="Kontakt">Contact</h4>
+                    <ul>
+                        <li><a href="tel:+15551234567">📞 +1 (555) 123-4567</a></li>
+                        <li><a href="mailto:info@cityride.com">✉️ info@cityride.com</a></li>
+                        <li><a href="#" data-en="📍 123 Main Street, Downtown"
+                                data-sq="📍 Rruga Kryesore 123, Qendër">📍 123 Main Street, Downtown</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-en="© 2024 CityRide Taxi. All rights reserved."
+                    data-sq="© 2024 CityRide Taxi. Të gjitha të drejtat e rezervuara.">© 2024 CityRide Taxi. All rights
+                    reserved.</p>
+                <p data-en="Built with ❤️ for your city" data-sq="Ndërtuar me ❤️ për qytetin tuaj">Built with ❤️ for
+                    your city</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI CHAT WIDGET -->
+    <button class="ai-chat-toggle" id="aiChatToggle" aria-label="Open AI assistant">
+        <span class="chat-open-icon">🤖</span>
+        <span class="chat-close-icon">✕</span>
+    </button>
+    <div class="ai-chat-widget" id="aiChatWidget">
+        <div class="ai-chat-header">
+            <div class="ai-avatar">🤖</div>
+            <div class="ai-chat-header-info">
+                <h3 data-en="Max – CityRide AI" data-sq="Max – CityRide AI">Max – CityRide AI</h3>
+                <p data-en="Online · Ready to help" data-sq="Online · Gati për të ndihmuar">Online · Ready to help</p>
+            </div>
+        </div>
+        <div class="ai-messages" id="aiMessages"></div>
+        <div class="ai-chat-input">
+            <input type="text" id="aiInput" placeholder="Type your message…" data-en-placeholder="Type your message…"
+                data-sq-placeholder="Shkruani mesazhin tuaj…" autocomplete="off" />
+            <button class="ai-send-btn" id="aiSendBtn" aria-label="Send">➤</button>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="ai-agent.js"></script>
+    <script src="i18n.js"></script>
+    <script>
+        // Navbar
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 40));
+        document.getElementById('hamburger').addEventListener('click', () =>
+            document.getElementById('navLinks').classList.toggle('open'));
+
+        let currentFilter = 'all';
+
+        function renderTaxis(filter = 'all') {
+            const lang = localStorage.getItem('preferredLang') || 'en';
+            const taxis = DataStore.getTaxis();
+            const filtered = filter === 'all' ? taxis : taxis.filter(t => t.status === filter);
+            const grid = document.getElementById('taxiGrid');
+            const noTaxis = document.getElementById('noTaxis');
+
+            const available = taxis.filter(t => t.status === 'available').length;
+            const busy = taxis.filter(t => t.status === 'busy').length;
+            document.getElementById('statAvail').textContent = available;
+            document.getElementById('statBusy').textContent = busy;
+            document.getElementById('statTotal').textContent = taxis.length;
+
+            if (filtered.length === 0) {
+                grid.style.display = 'none';
+                noTaxis.style.display = 'block';
+                return;
+            }
+            grid.style.display = '';
+            noTaxis.style.display = 'none';
+
+            grid.innerHTML = filtered.map(taxi => {
+                const isAvail = taxi.status === 'available';
+                const statusText = isAvail
+                    ? (lang === 'sq' ? 'Në Disponim' : 'Available')
+                    : (lang === 'sq' ? 'E Zënë' : 'Busy');
+
+                const destLabel = lang === 'sq' ? 'Destinacioni' : 'Destination';
+                const etaLabel = lang === 'sq' ? 'Koha e Lirimit' : 'ETA Free';
+                const reserveBtnText = isAvail
+                    ? (lang === 'sq' ? '🚖 Rezervo këtë Taksi' : '🚖 Reserve This Taxi')
+                    : (lang === 'sq' ? 'Para-Rezervo' : 'Pre-Book');
+                const busyCtaText = lang === 'sq' ? `Lirohet për ~${taxi.etaMinutes} min` : `Available in ~${taxi.etaMinutes} min`;
+
+                return `
+                    <div class="taxi-card card ${taxi.status}" data-id="${taxi.id}">
+                      <div class="taxi-card-header">
+                        <div class="taxi-id-wrap">
+                          <div class="taxi-cab-icon">🚕</div>
+                          <div>
+                            <div class="taxi-id">${taxi.id}</div>
+                            <div class="taxi-driver">👤 ${taxi.driver}</div>
+                          </div>
+                        </div>
+                        <span class="badge badge-${taxi.status}">
+                          ${statusText}
+                        </span>
+                      </div>
+            
+                      <div class="taxi-location">
+                        <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(taxi.location)}"
+                           target="_blank" class="location-link" title="View on Google Maps">
+                          <span class="loc-icon">📍</span>
+                          <span>${taxi.location}</span>
+                          <span class="loc-arrow">↗</span>
+                        </a>
+                      </div>
+            
+                      ${taxi.status === 'busy' ? `
+                        <div class="taxi-busy-info">
+                          <div class="busy-row">
+                            <span class="busy-label">🏁 ${destLabel}</span>
+                            <span class="busy-val">${taxi.destination || 'Unknown'}</span>
+                          </div>
+                          <div class="busy-row">
+                            <span class="busy-label">⏱ ${etaLabel}</span>
+                            <span class="busy-val eta-badge">${taxi.etaMinutes} min</span>
+                          </div>
+                        </div>
+                      ` : ''}
+            
+                      <div class="taxi-card-footer">
+                        ${isAvail
+                        ? `<a href="reservation.html?taxi=${encodeURIComponent(taxi.id)}" class="btn btn-success w-full" id="reserve-${taxi.id}">
+                                  ${reserveBtnText}
+                               </a>`
+                        : `<div class="busy-cta">
+                                  <span class="busy-cta-text">${busyCtaText}</span>
+                                  <a href="reservation.html?taxi=${encodeURIComponent(taxi.id)}&eta=${taxi.etaMinutes}" class="btn btn-outline-yellow btn-sm" id="reserve-busy-${taxi.id}">
+                                    ${reserveBtnText}
+                                  </a>
+                                </div>`
+                    }
+                      </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Listen for language changes to re-render taxis
+        window.addEventListener('languageChanged', () => renderTaxis(currentFilter));
+
+        // Filter buttons
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.filter;
+                renderTaxis(currentFilter);
+            });
+        });
+
+        // Refresh
+        document.getElementById('refreshBtn').addEventListener('click', () => {
+            const icon = document.getElementById('refreshIcon');
+            icon.style.animation = 'spin 0.5s linear';
+            setTimeout(() => icon.style.animation = '', 500);
+            renderTaxis(currentFilter);
+            showToast('Fleet status refreshed!', 'info');
+        });
+
+        // Toast
+        function showToast(msg, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `<span>${type === 'success' ? '✅' : type === 'error' ? '❌' : 'ℹ️'}</span> ${msg}`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.animation = 'toastIn 0.3s ease reverse';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // Initial render
+        renderTaxis();
+
+        // Auto-refresh every 30 seconds
+        setInterval(() => renderTaxis(currentFilter), 30000);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Get a Drive – CityRide Car Sharing & Carpooling</title>
+    <meta name="description"
+        content="Rent a private car by the hour or join a carpool event in Prishtina. Browse available cars, check times and prices, and book instantly." />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="index.css" />
+    <style>
+        /* ── ORANGE ACCENT THEME ─────────────────────────── */
+        :root {
+            --drive-orange: #FF4D00;
+            --drive-orange-soft: rgba(255, 77, 0, 0.15);
+            --drive-orange-glow: rgba(255, 77, 0, 0.35);
+        }
+
+        /* ── PAGE HERO ────────────────────────────────────── */
+        .drive-hero {
+            position: relative;
+            padding: 130px 0 70px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .drive-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255, 77, 0, 0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .drive-hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--drive-orange-soft);
+            color: var(--drive-orange);
+            border: 1px solid var(--drive-orange-glow);
+            padding: 7px 18px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 24px;
+        }
+
+        .drive-hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(36px, 5.5vw, 64px);
+            font-weight: 900;
+            letter-spacing: -2px;
+            line-height: 1.08;
+            margin-bottom: 18px;
+        }
+
+        .drive-hero h1 span {
+            color: var(--drive-orange);
+        }
+
+        .drive-hero p {
+            font-size: 17px;
+            color: rgba(255, 255, 255, 0.55);
+            max-width: 520px;
+            margin: 0 auto 48px;
+            line-height: 1.7;
+        }
+
+        /* ── TAB SWITCHER ─────────────────────────────────── */
+        .tab-switcher {
+            display: inline-flex;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 100px;
+            padding: 5px;
+            gap: 4px;
+            margin-bottom: 56px;
+        }
+
+        .tab-pill {
+            padding: 11px 28px;
+            border-radius: 100px;
+            border: none;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.5);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .tab-pill.active {
+            background: var(--drive-orange);
+            color: #fff;
+            box-shadow: 0 6px 20px var(--drive-orange-glow);
+        }
+
+        .tab-pill:not(.active):hover {
+            color: #fff;
+        }
+
+        /* ── SECTION TITLE ────────────────────────────────── */
+        .section-eyebrow {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--drive-orange);
+            margin-bottom: 10px;
+        }
+
+        /* ── CAR CARDS ────────────────────────────────────── */
+        .cars-section {
+            padding-bottom: 100px;
+        }
+
+        .car-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 28px;
+        }
+
+        .car-card {
+            border-radius: 24px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        .car-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255, 77, 0, 0.35);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 77, 0, 0.15);
+        }
+
+        .car-img-wrap {
+            position: relative;
+            height: 210px;
+            overflow: hidden;
+            background: var(--dark-3);
+        }
+
+        .car-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .car-card:hover .car-img {
+            transform: scale(1.05);
+        }
+
+        .car-plate-tag {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: rgba(13, 13, 13, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .car-avail-tag {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            color: #10B981;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .car-body {
+            padding: 22px 24px 26px;
+        }
+
+        .car-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 14px;
+        }
+
+        .car-name {
+            font-size: 20px;
+            font-weight: 800;
+            color: #fff;
+            margin: 0 0 4px;
+        }
+
+        .car-meta {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .car-price-block {
+            text-align: right;
+        }
+
+        .car-price-num {
+            font-family: 'Outfit', sans-serif;
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--drive-orange);
+            display: block;
+            line-height: 1;
+        }
+
+        .car-price-unit {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.35);
+        }
+
+        .car-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .car-detail-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 8px;
+            padding: 5px 12px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.65);
+            font-weight: 500;
+        }
+
+        .car-desc-tiny {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.45);
+            line-height: 1.5;
+            margin-top: 12px;
+            font-style: italic;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .modal-car-desc {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 12px;
+            padding: 14px 18px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.7);
+            margin: 18px 0;
+        }
+
+        .car-detail-chip.time {
+            background: rgba(255, 77, 0, 0.08);
+            border-color: rgba(255, 77, 0, 0.2);
+            color: var(--drive-orange);
+        }
+
+        .car-detail-chip.loc {
+            background: rgba(255, 215, 0, 0.07);
+            border-color: rgba(255, 215, 0, 0.2);
+            color: var(--yellow);
+        }
+
+        .btn-rent {
+            width: 100%;
+            padding: 14px;
+            border-radius: 14px;
+            border: none;
+            background: var(--drive-orange);
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-rent:hover {
+            background: #e64600;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(255, 77, 0, 0.4);
+        }
+
+        /* ── EMPTY STATE ──────────────────────────────────── */
+        .empty-state {
+            text-align: center;
+            padding: 80px 40px;
+            color: rgba(255, 255, 255, 0.3);
+            grid-column: 1 / -1;
+        }
+
+        .empty-state .empty-icon {
+            font-size: 56px;
+            margin-bottom: 20px;
+        }
+
+        .empty-state h3 {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            font-size: 14px;
+        }
+
+        /* ── CARPOOL SECTION ──────────────────────────────── */
+        .pool-section {
+            padding-bottom: 100px;
+        }
+
+        .pool-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 24px;
+        }
+
+        .pool-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.4s;
+        }
+
+        .pool-card:hover {
+            border-color: rgba(255, 215, 0, 0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .pool-card-top {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.08) 0%, rgba(255, 77, 0, 0.06) 100%);
+            padding: 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .pool-event-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--yellow);
+            margin-bottom: 6px;
+        }
+
+        .pool-destination {
+            font-size: 20px;
+            font-weight: 800;
+            color: #fff;
+            margin: 0;
+        }
+
+        .pool-seats-badge {
+            background: rgba(255, 215, 0, 0.15);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            color: var(--yellow);
+            border-radius: 12px;
+            padding: 8px 14px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .pool-seats-badge .seats-num {
+            font-family: 'Outfit', sans-serif;
+            font-size: 22px;
+            font-weight: 900;
+            display: block;
+            line-height: 1;
+        }
+
+        .pool-seats-badge .seats-label {
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            opacity: 0.7;
+        }
+
+        .pool-card-body {
+            padding: 20px 24px 24px;
+        }
+
+        .pool-info-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .pool-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 500;
+        }
+
+        .pool-price-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+
+        .pool-price {
+            font-family: 'Outfit', sans-serif;
+            font-size: 26px;
+            font-weight: 900;
+            color: var(--drive-orange);
+        }
+
+        .pool-price span {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.35);
+            font-weight: 400;
+        }
+
+        .pool-driver-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pool-driver-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--drive-orange), var(--yellow));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 800;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .pool-driver-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .pool-driver-sub {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.35);
+        }
+
+        .btn-join {
+            width: 100%;
+            padding: 13px;
+            border-radius: 14px;
+            border: none;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #000;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-join:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(255, 165, 0, 0.4);
+            filter: brightness(1.05);
+        }
+
+        /* ── BOOKING MODAL ────────────────────────────────── */
+        .booking-modal-bg {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            background: rgba(0, 0, 0, 0.82);
+            backdrop-filter: blur(12px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .booking-modal-bg.open {
+            display: flex;
+        }
+
+        .booking-modal {
+            background: var(--dark-2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 32px;
+            width: 100%;
+            max-width: 520px;
+            position: relative;
+            overflow: hidden;
+            animation: modalSlideIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.96);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .booking-modal-header {
+            padding: 28px 32px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+        }
+
+        .booking-modal-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin-bottom: 14px;
+        }
+
+        .booking-modal-icon.orange {
+            background: var(--drive-orange-soft);
+        }
+
+        .booking-modal-icon.gold {
+            background: rgba(255, 215, 0, 0.12);
+        }
+
+        .booking-modal-close {
+            background: rgba(255, 255, 255, 0.06);
+            border: none;
+            color: rgba(255, 255, 255, 0.6);
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .booking-modal-close:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        .booking-modal-body {
+            padding: 24px 32px 32px;
+        }
+
+        .booking-modal-title {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .booking-modal-sub {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.45);
+            margin-bottom: 28px;
+        }
+
+        .booking-summary {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 18px 20px;
+            margin-bottom: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .booking-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        .booking-row span:first-child {
+            color: rgba(255, 255, 255, 0.45);
+        }
+
+        .booking-row strong {
+            color: #fff;
+            font-weight: 700;
+        }
+
+        /* ── BOOKING FORM ─────────────────────────────────── */
+        .booking-form-group {
+            margin-bottom: 18px;
+        }
+
+        .booking-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .booking-input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1.5px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 13px 16px;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.25s;
+        }
+
+        .booking-input:focus {
+            border-color: var(--drive-orange);
+            background: rgba(255, 77, 0, 0.05);
+            box-shadow: 0 0 0 3px rgba(255, 77, 0, 0.12);
+        }
+
+        .booking-input.gold:focus {
+            border-color: var(--yellow);
+            background: rgba(255, 215, 0, 0.04);
+            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.1);
+        }
+
+        .modal-input-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .btn-confirm-rent {
+            width: 100%;
+            padding: 16px;
+            border-radius: 14px;
+            border: none;
+            background: var(--drive-orange);
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 4px;
+        }
+
+        .btn-confirm-rent:hover {
+            background: #e64600;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(255, 77, 0, 0.4);
+        }
+
+        .btn-confirm-join {
+            width: 100%;
+            padding: 16px;
+            border-radius: 14px;
+            border: none;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #000;
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 4px;
+        }
+
+        .btn-confirm-join:hover {
+            filter: brightness(1.08);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(255, 165, 0, 0.4);
+        }
+
+        .btn-cancel-modal {
+            width: 100%;
+            padding: 13px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: transparent;
+            color: rgba(255, 255, 255, 0.5);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s;
+            margin-top: 10px;
+        }
+
+        .btn-cancel-modal:hover {
+            background: rgba(255, 255, 255, 0.04);
+            color: #fff;
+        }
+
+        /* ── SUCCESS STATE ────────────────────────────────── */
+        .booking-success {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .success-icon {
+            font-size: 56px;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .success-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .success-sub {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.45);
+            margin-bottom: 28px;
+        }
+
+        .booking-id-badge {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 14px 20px;
+            margin-bottom: 24px;
+        }
+
+        .booking-id-label {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.35);
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .booking-id-value {
+            font-family: 'Outfit', sans-serif;
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--drive-orange);
+        }
+
+        /* ── FOOTER ───────────────────────────────────────── */
+        .drive-footer {
+            background: var(--dark-2);
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 40px;
+            text-align: center;
+        }
+
+        .drive-footer p {
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 13px;
+        }
+
+        .drive-footer a {
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .drive-footer a:hover {
+            color: var(--yellow);
+        }
+
+        /* ── RESPONSIVE ───────────────────────────────────── */
+        @media (max-width: 768px) {
+            .car-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pool-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-input-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .booking-modal-body {
+                padding: 20px 24px 28px;
+            }
+
+            .booking-modal-header {
+                padding: 22px 24px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="nav-logo">
+            <div class="logo-icon">🚗</div>
+            <span class="logo-text">City<span>Ride</span></span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html" data-en="Home" data-sq="Ballina">Home</a></li>
+            <li><a href="drive.html" class="active" data-en="Get a Drive" data-sq="Merr një Makinë">Get a Drive</a>
+            </li>
+            <li><a href="ride.html" data-en="Get a Taxi" data-sq="Merr Taksi">Get a Taxi</a></li>
+            <li><a href="admin.html" class="nav-cta" data-en="Admin Panel" data-sq="Paneli Admin">Admin Panel</a></li>
+        </ul>
+        <div class="lang-switch">
+            <button class="lang-btn active" onclick="setLang('en')">EN</button>
+            <span class="lang-divider">|</span>
+            <button class="lang-btn" onclick="setLang('sq')">SQ</button>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Open menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- HERO -->
+    <section class="drive-hero">
+        <div class="container">
+            <div class="drive-hero-badge">
+                <span>🚗</span>
+                <span data-en="Peer-to-Peer Car Sharing" data-sq="Ndarje Makinash Midis Njerëzve">Peer-to-Peer Car
+                    Sharing</span>
+            </div>
+            <h1 data-en="Get a Drive.<br><span>Your Rules.</span>"
+                data-sq="Merr një Makinë.<br><span>Rregullat Tua.</span>">
+                Get a Drive.<br><span>Your Rules.</span>
+            </h1>
+            <p data-en="Rent a local private car by the hour — or join a carpool and share the ride to your next event."
+                data-sq="Merrni me qira një makinë private lokale me orë — ose bashkohuni me një udhëtim të përbashkët për ngjarjen tuaj të ardhshme.">
+                Rent a local private car by the hour — or join a carpool and share the ride to your next event.
+            </p>
+
+            <!-- TAB SWITCHER -->
+            <div class="tab-switcher" id="tabSwitcher">
+                <button class="tab-pill active" id="tabRent" onclick="switchTab('rent')">🚗 &nbsp;Hourly
+                    Rentals</button>
+                <button class="tab-pill" id="tabPool" onclick="switchTab('pool')">👥 &nbsp;Event Carpools</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+
+        <!-- ── HOURLY RENTALS VIEW ─── -->
+        <div id="rentView" class="cars-section">
+            <p class="section-eyebrow" data-en="📍 Available Now in Prishtina"
+                data-sq="📍 Në Dispozicion Tani në Prishtinë">📍 Available Now in Prishtina</p>
+            <div class="car-grid" id="carGrid">
+                <!-- Filled by JS -->
+            </div>
+        </div>
+
+        <!-- ── CARPOOLING VIEW ─── -->
+        <div id="poolView" class="pool-section" style="display:none;">
+            <p class="section-eyebrow" data-en="🎟️ Open Event Carpools"
+                data-sq="🎟️ Udhëtime të Përbashkëta për Ngjarje">🎟️ Open Event Carpools</p>
+            <div class="pool-grid" id="poolGrid">
+                <!-- Filled by JS -->
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ── BOOKING MODAL: RENT A CAR ─── -->
+    <div id="rentModal" class="booking-modal-bg">
+        <div class="booking-modal">
+            <div class="booking-modal-header">
+                <div>
+                    <div class="booking-modal-icon orange">🚗</div>
+                    <div class="booking-modal-title">Rent This Car</div>
+                    <div class="booking-modal-sub" id="rentModalSub">Fill your details to confirm</div>
+                </div>
+                <button class="booking-modal-close" onclick="closeRentModal()">✕</button>
+            </div>
+            <div class="booking-modal-body" id="rentModalBody">
+                <!-- Filled by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ── BOOKING MODAL: JOIN CARPOOL ─── -->
+    <div id="poolModal" class="booking-modal-bg">
+        <div class="booking-modal">
+            <div class="booking-modal-header">
+                <div>
+                    <div class="booking-modal-icon gold">👥</div>
+                    <div class="booking-modal-title">Join the Carpool</div>
+                    <div class="booking-modal-sub" id="poolModalSub">Secure your seat now</div>
+                </div>
+                <button class="booking-modal-close" onclick="closePoolModal()">✕</button>
+            </div>
+            <div class="booking-modal-body" id="poolModalBody">
+                <!-- Filled by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="drive-footer">
+        <div class="container">
+            <p>© 2024 <a href="index.html">CityRide</a> — Kosovo's Unified Mobility Platform. &nbsp;|&nbsp; <a
+                    href="ride.html">Get a Taxi</a></p>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="i18n.js"></script>
+    <script>
+        // ── Navbar scroll ──────────────────────────────────
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 40));
+
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        if (hamburger) hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+
+        // ── Tab switching ──────────────────────────────────
+        function switchTab(tab) {
+            const rentView = document.getElementById('rentView');
+            const poolView = document.getElementById('poolView');
+            const tabRent = document.getElementById('tabRent');
+            const tabPool = document.getElementById('tabPool');
+
+            if (tab === 'rent') {
+                rentView.style.display = 'block';
+                poolView.style.display = 'none';
+                tabRent.classList.add('active');
+                tabPool.classList.remove('active');
+            } else {
+                rentView.style.display = 'none';
+                poolView.style.display = 'block';
+                tabPool.classList.add('active');
+                tabRent.classList.remove('active');
+            }
+        }
+
+        // Check URL param
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('tab') === 'pool') switchTab('pool');
+
+        // ── Render Car Rentals ─────────────────────────────
+        function renderCars() {
+            const cars = DataStore.getCars();
+            const grid = document.getElementById('carGrid');
+
+            if (!cars.length) {
+                grid.innerHTML = `<div class="empty-state">
+                    <div class="empty-icon">🚗</div>
+                    <h3>No cars listed yet</h3>
+                    <p>Be the first to share your car! Head to the <a href="admin.html" style="color:var(--drive-orange)">Admin Panel</a> to add yours.</p>
+                </div>`;
+                return;
+            }
+
+            grid.innerHTML = cars.map(car => `
+                <div class="car-card" onclick="openRentModal('${car.id}')">
+                    <div class="car-img-wrap">
+                        <img src="${car.img}" class="car-img" alt="${car.make} ${car.model}" onerror="this.src='https://images.unsplash.com/photo-1549317661-bd32c8ce0729?w=400&q=70'">
+                        <div class="car-plate-tag">🇽🇰 ${car.plate}</div>
+                        <div class="car-avail-tag">● Available</div>
+                    </div>
+                    <div class="car-body">
+                        <div class="car-header">
+                            <div>
+                                <h3 class="car-name">${car.make} ${car.model}</h3>
+                                <div class="car-meta">${car.year} &bull; ${car.color} &bull; Owner: ${car.owner}</div>
+                            </div>
+                            <div class="car-price-block">
+                                <span class="car-price-num">€${car.pricePerHour}</span>
+                                <span class="car-price-unit">per hour</span>
+                            </div>
+                        </div>
+                        <div class="car-details">
+                            <span class="car-detail-chip time">🕒 ${car.availableFrom} – ${car.availableTo}</span>
+                            <span class="car-detail-chip loc">📍 ${car.location}</span>
+                            <span class="car-detail-chip">⭐ ${car.rating}</span>
+                        </div>
+                        ${car.description ? `<p class="car-desc-tiny">${car.description}</p>` : ''}
+                        <button class="btn-rent">
+                            🚗 &nbsp; Rent This Car
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ── Render Carpools ────────────────────────────────
+        function renderPools() {
+            const pools = DataStore.getCarpools();
+            const grid = document.getElementById('poolGrid');
+
+            if (!pools.length) {
+                grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">
+                    <div class="empty-icon">👥</div>
+                    <h3>No carpools posted yet</h3>
+                    <p>Going somewhere? Share your ride! Add an event trip from the <a href="admin.html" style="color:var(--yellow)">Admin Panel</a>.</p>
+                </div>`;
+                return;
+            }
+
+            grid.innerHTML = pools.map(pool => `
+                <div class="pool-card">
+                    <div class="pool-card-top">
+                        <div>
+                            <div class="pool-event-label">🎟️ Event Carpool</div>
+                            <h3 class="pool-destination">${pool.destination}</h3>
+                        </div>
+                        <div class="pool-seats-badge">
+                            <span class="seats-num">${pool.seats}</span>
+                            <span class="seats-label">seats left</span>
+                        </div>
+                    </div>
+                    <div class="pool-card-body">
+                        <div class="pool-info-row">
+                            <span class="pool-chip">📅 ${pool.date}</span>
+                            <span class="pool-chip">🕒 ${pool.time}</span>
+                            <span class="pool-chip">🚘 ${pool.car}</span>
+                        </div>
+                        <div class="pool-price-row">
+                            <div>
+                                <div class="pool-price">€${pool.pricePerPerson} <span>per seat</span></div>
+                            </div>
+                            <div class="pool-driver-info">
+                                <div class="pool-driver-avatar">${pool.driver.charAt(0)}</div>
+                                <div>
+                                    <div class="pool-driver-name">${pool.driver}</div>
+                                    <div class="pool-driver-sub">Driver</div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-join" onclick="openPoolModal('${pool.id}')">
+                            👥 &nbsp; Book a Seat — €${pool.pricePerPerson}
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ── Rent Modal ─────────────────────────────────────
+        let currentCarId = null;
+
+        function openRentModal(carId) {
+            const car = DataStore.getCars().find(c => c.id === carId);
+            if (!car) return;
+            currentCarId = carId;
+
+            document.getElementById('rentModalSub').textContent = `${car.make} ${car.model} · ${car.year}`;
+            document.getElementById('rentModalBody').innerHTML = `
+                <div class="booking-summary">
+                    <div class="booking-row"><span>📍 Location</span><strong>${car.location}</strong></div>
+                    <div class="booking-row"><span>🕒 Available</span><strong>${car.availableFrom} – ${car.availableTo}</strong></div>
+                    <div class="booking-row"><span>💰 Price</span><strong>€${car.pricePerHour} / hour</strong></div>
+                    <div class="booking-row"><span>👤 Owner</span><strong>${car.owner}</strong></div>
+                </div>
+
+                <div class="booking-form-group">
+                    <label class="booking-label">Your Full Name</label>
+                    <input type="text" class="booking-input" id="rentName" placeholder="e.g. Arben Kelmendi">
+                </div>
+                <div class="booking-form-group">
+                    <label class="booking-label">Phone Number</label>
+                    <input type="tel" class="booking-input" id="rentPhone" placeholder="+383 44 123 456">
+                </div>
+                <div class="modal-input-grid">
+                    <div class="booking-form-group">
+                        <label class="booking-label">Start Time</label>
+                        <input type="time" class="booking-input" id="rentFrom" value="${car.availableFrom}">
+                    </div>
+                    <div class="booking-form-group">
+                        <label class="booking-label">End Time</label>
+                        <input type="time" class="booking-input" id="rentTo" value="${car.availableTo}">
+                    </div>
+                </div>
+
+                <button class="btn-confirm-rent" onclick="confirmRent('${car.id}')">
+                    🚗 &nbsp; Confirm Rental
+                </button>
+                <button class="btn-cancel-modal" onclick="closeRentModal()">Cancel</button>
+            `;
+            document.getElementById('rentModal').classList.add('open');
+        }
+
+        function closeRentModal() {
+            document.getElementById('rentModal').classList.remove('open');
+        }
+
+        function confirmRent(carId) {
+            const name = document.getElementById('rentName').value.trim();
+            const phone = document.getElementById('rentPhone').value.trim();
+            const from = document.getElementById('rentFrom').value;
+            const to = document.getElementById('rentTo').value;
+
+            if (!name || !phone) {
+                alert('Please fill in your name and phone number.');
+                return;
+            }
+
+            const car = DataStore.getCars().find(c => c.id === carId);
+            const booking = DataStore.addReservation({
+                type: 'car_rental',
+                carId: car.id,
+                carName: `${car.make} ${car.model}`,
+                owner: car.owner,
+                renterName: name,
+                phone,
+                timeFrom: from,
+                timeTo: to,
+                pricePerHour: car.pricePerHour,
+                location: car.location
+            });
+
+            document.getElementById('rentModalBody').innerHTML = `
+                <div class="booking-success">
+                    <span class="success-icon">✅</span>
+                    <div class="success-title">Rental Confirmed!</div>
+                    <p class="success-sub">${car.make} ${car.model} is reserved for you from ${from} to ${to}.</p>
+                    <div class="booking-id-badge">
+                        <div class="booking-id-label">Booking ID</div>
+                        <div class="booking-id-value">${booking.id}</div>
+                    </div>
+                    <button class="btn-confirm-rent" onclick="closeRentModal()">🎉 &nbsp; Done!</button>
+                </div>
+            `;
+        }
+
+        // ── Pool Modal ─────────────────────────────────────
+        function openPoolModal(poolId) {
+            const pool = DataStore.getCarpools().find(p => p.id === poolId);
+            if (!pool) return;
+
+            document.getElementById('poolModalSub').textContent = `${pool.destination} · ${pool.date} at ${pool.time}`;
+            document.getElementById('poolModalBody').innerHTML = `
+                <div class="booking-summary">
+                    <div class="booking-row"><span>🎟️ Destination</span><strong>${pool.destination}</strong></div>
+                    <div class="booking-row"><span>📅 Date & Time</span><strong>${pool.date} at ${pool.time}</strong></div>
+                    <div class="booking-row"><span>🚘 Car</span><strong>${pool.car}</strong></div>
+                    <div class="booking-row"><span>💰 Price per seat</span><strong>€${pool.pricePerPerson}</strong></div>
+                    <div class="booking-row"><span>🪑 Available seats</span><strong>${pool.seats}</strong></div>
+                </div>
+
+                <div class="booking-form-group">
+                    <label class="booking-label">Your Full Name</label>
+                    <input type="text" class="booking-input gold" id="poolName" placeholder="e.g. Drita Berisha">
+                </div>
+                <div class="booking-form-group">
+                    <label class="booking-label">Phone Number</label>
+                    <input type="tel" class="booking-input gold" id="poolPhone" placeholder="+383 44 123 456">
+                </div>
+                <div class="booking-form-group">
+                    <label class="booking-label">Number of Seats</label>
+                    <input type="number" class="booking-input gold" id="poolSeats" value="1" min="1" max="${pool.seats}">
+                </div>
+
+                <button class="btn-confirm-join" onclick="confirmPool('${pool.id}')">
+                    👥 &nbsp; Book Seat — €${pool.pricePerPerson}
+                </button>
+                <button class="btn-cancel-modal" onclick="closePoolModal()">Cancel</button>
+            `;
+            document.getElementById('poolModal').classList.add('open');
+        }
+
+        function closePoolModal() {
+            document.getElementById('poolModal').classList.remove('open');
+        }
+
+        function confirmPool(poolId) {
+            const name = document.getElementById('poolName').value.trim();
+            const phone = document.getElementById('poolPhone').value.trim();
+            const seats = parseInt(document.getElementById('poolSeats').value) || 1;
+
+            if (!name || !phone) {
+                alert('Please fill in your name and phone number.');
+                return;
+            }
+
+            const pool = DataStore.getCarpools().find(p => p.id === poolId);
+            const booking = DataStore.addReservation({
+                type: 'carpool',
+                poolId: pool.id,
+                destination: pool.destination,
+                driver: pool.driver,
+                car: pool.car,
+                guestName: name,
+                phone,
+                seatsBooked: seats,
+                date: pool.date,
+                time: pool.time,
+                totalCost: (pool.pricePerPerson * seats).toFixed(2)
+            });
+
+            // Reduce seats
+            const pools = DataStore.getCarpools();
+            const idx = pools.findIndex(p => p.id === poolId);
+            if (idx !== -1) {
+                pools[idx].seats = Math.max(0, pools[idx].seats - seats);
+                DataStore.saveCarpools(pools);
+            }
+
+            document.getElementById('poolModalBody').innerHTML = `
+                <div class="booking-success">
+                    <span class="success-icon">🎉</span>
+                    <div class="success-title">Seat Booked!</div>
+                    <p class="success-sub">You're going to <strong>${pool.destination}</strong> with ${pool.driver} on ${pool.date} at ${pool.time}.</p>
+                    <div class="booking-id-badge">
+                        <div class="booking-id-label">Booking ID</div>
+                        <div class="booking-id-value">${booking.id}</div>
+                    </div>
+                    <p style="font-size:13px;color:rgba(255,255,255,0.4);margin-bottom:20px;">Total paid: €${booking.totalCost}</p>
+                    <button class="btn-confirm-join" onclick="closePoolModal(); renderPools();">Done!</button>
+                </div>
+            `;
+        }
+
+        // Close modals on backdrop click
+        document.getElementById('rentModal').addEventListener('click', function (e) {
+            if (e.target === this) closeRentModal();
+        });
+        document.getElementById('poolModal').addEventListener('click', function (e) {
+            if (e.target === this) closePoolModal();
+        });
+
+        // ── Init ───────────────────────────────────────────
+        renderCars();
+        renderPools();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard – CityRide Unified Mobility</title>
+    <meta name="description"
+        content="CityRide Admin Dashboard – manage taxis, private cars, carpools and all reservations." />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="admin.css" />
+    <style>
+        /* ── ADMIN EXTRAS ─────────────────────────────────── */
+        .admin-hero {
+            padding: 100px 0 40px;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--dark-2) 100%);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.12);
+            text-align: center;
+        }
+
+        .admin-hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(28px, 4vw, 44px);
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .admin-hero h1 span {
+            color: var(--yellow);
+        }
+
+        .admin-hero p {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.45);
+            margin-top: 8px;
+        }
+
+        /* ── STATS BAR ────────────────────────────────────── */
+        .admin-stats-bar {
+            background: var(--dark-2);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 24px 0;
+        }
+
+        .admin-stats-inner {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 16px;
+        }
+
+        .admin-stat-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.25s;
+        }
+
+        .admin-stat-card:hover {
+            border-color: rgba(255, 215, 0, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .admin-stat-icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .admin-stat-value {
+            font-family: 'Outfit', sans-serif;
+            font-size: 30px;
+            font-weight: 900;
+            color: var(--yellow);
+            display: block;
+            line-height: 1;
+        }
+
+        .admin-stat-label {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        /* ── MAIN TABS ────────────────────────────────────── */
+        .main-tabs-bar {
+            background: var(--dark-2);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            position: sticky;
+            top: 70px;
+            z-index: 100;
+        }
+
+        .main-tabs-inner {
+            display: flex;
+            gap: 0;
+            overflow-x: auto;
+        }
+
+        .main-tab-btn {
+            padding: 18px 28px;
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.45);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .main-tab-btn:hover {
+            color: rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .main-tab-btn.active {
+            color: var(--yellow);
+            border-bottom-color: var(--yellow);
+            background: rgba(255, 215, 0, 0.04);
+        }
+
+        .main-tab-content {
+            display: none;
+        }
+
+        .main-tab-content.active {
+            display: block;
+        }
+
+        /* ── ADMIN GRID ───────────────────────────────────── */
+        .admin-grid {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .admin-col-left {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .admin-panel {
+            background: var(--dark-2);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 20px;
+            padding: 28px;
+        }
+
+        .panel-header {
+            margin-bottom: 24px;
+        }
+
+        .panel-header h2 {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .panel-header p {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .form-group:last-of-type {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ── FLEET/LIST ROWS ──────────────────────────────── */
+        .fleet-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .fleet-row {
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 14px;
+            padding: 16px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s;
+        }
+
+        .fleet-row:hover {
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .fleet-row-info strong {
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .fleet-row-info small {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .fleet-row-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-right: 12px;
+        }
+
+        .fleet-row-badge.avail {
+            background: rgba(16, 185, 129, 0.12);
+            color: #10B981;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .fleet-row-badge.busy {
+            background: rgba(239, 68, 68, 0.1);
+            color: #EF4444;
+            border: 1px solid rgba(239, 68, 68, 0.25);
+        }
+
+        .empty-list {
+            text-align: center;
+            padding: 40px 20px;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 14px;
+        }
+
+        /* ── RESERVATIONS ─────────────────────────────────── */
+        .res-sub-tabs {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 24px;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 5px;
+            border-radius: 12px;
+            width: fit-content;
+        }
+
+        .res-sub-tab {
+            padding: 8px 20px;
+            border-radius: 9px;
+            border: none;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.45);
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+
+        .res-sub-tab.active {
+            background: var(--yellow);
+            color: #000;
+        }
+
+        .res-card {
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 14px;
+            padding: 18px 22px;
+            margin-bottom: 12px;
+            border-left: 3px solid var(--yellow);
+        }
+
+        .res-card.type-event {
+            border-left-color: #FF4D00;
+        }
+
+        .res-card.type-car {
+            border-left-color: #10B981;
+        }
+
+        .res-card.type-pool {
+            border-left-color: #8B5CF6;
+        }
+
+        .res-card-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 6px;
+        }
+
+        .res-card-meta {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.4);
+            line-height: 1.7;
+        }
+
+        .res-status {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            background: rgba(255, 215, 0, 0.1);
+            color: var(--yellow);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ── RESPONSIVE ───────────────────────────────────── */
+        @media (max-width: 900px) {
+            .admin-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="nav-logo">
+            <div class="logo-icon">🚕</div>
+            <span class="logo-text">City<span>Ride</span></span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="drive.html">Get a Drive</a></li>
+            <li><a href="ride.html">Get a Taxi</a></li>
+            <li><a href="admin.html" class="active nav-cta">Admin Panel</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" aria-label="Open menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- TOAST -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- HERO -->
+    <section class="admin-hero">
+        <div class="container">
+            <div class="section-tag">🔐 Staff Only</div>
+            <h1 class="section-title">Admin <span>Dashboard</span></h1>
+            <p>Manage the fleet, private cars, carpools, and all reservations from one place.</p>
+        </div>
+    </section>
+
+    <!-- STATS BAR -->
+    <section class="admin-stats-bar">
+        <div class="container">
+            <div class="admin-stats-inner">
+                <div class="admin-stat-card">
+                    <div class="admin-stat-icon">🚕</div>
+                    <span class="admin-stat-value" id="dashTotalTaxis">—</span>
+                    <div class="admin-stat-label">Total Taxis</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="admin-stat-icon">🟢</div>
+                    <span class="admin-stat-value" id="dashAvailTaxis" style="color:var(--green)">—</span>
+                    <div class="admin-stat-label">Available Taxis</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="admin-stat-icon">🚗</div>
+                    <span class="admin-stat-value" id="dashTotalCars" style="color:#FF4D00">—</span>
+                    <div class="admin-stat-label">Private Cars</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="admin-stat-icon">👥</div>
+                    <span class="admin-stat-value" id="dashTotalPools" style="color:#8B5CF6">—</span>
+                    <div class="admin-stat-label">Active Carpools</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="admin-stat-icon">📋</div>
+                    <span class="admin-stat-value" id="dashTotalRes">—</span>
+                    <div class="admin-stat-label">All Bookings</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN TABS BAR -->
+    <div class="main-tabs-bar">
+        <div class="container">
+            <div class="main-tabs-inner">
+                <button class="main-tab-btn active" id="mainTab-taxis" onclick="switchMainTab('taxis')">🚖 Taxi
+                    Fleet</button>
+                <button class="main-tab-btn" id="mainTab-drive" onclick="switchMainTab('drive')">🚗 Get a Drive</button>
+                <button class="main-tab-btn" id="mainTab-reservations" onclick="switchMainTab('reservations')">📋 All
+                    Reservations</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main style="padding: 48px 0 100px;">
+        <div class="container">
+
+            <!-- ── TAXI FLEET TAB ─── -->
+            <div id="tab-taxis" class="main-tab-content active">
+                <div class="admin-grid">
+                    <div class="admin-col-left">
+                        <div class="admin-panel">
+                            <div class="panel-header">
+                                <h2>➕ Register New Taxi</h2>
+                                <p>Add a professional taxi to the CityRide fleet</p>
+                            </div>
+                            <form id="addTaxiForm" autocomplete="off">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Taxi ID *</label>
+                                        <input type="text" id="taxiIdInput" class="form-control" placeholder="TX-009"
+                                            required />
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Driver Name *</label>
+                                        <input type="text" id="taxiDriverInput" class="form-control"
+                                            placeholder="Full Name" required />
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Current Location *</label>
+                                    <input type="text" id="taxiLocationInput" class="form-control"
+                                        placeholder="e.g. Dardania, Prishtina" required />
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-full">➕ Add to Fleet</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="admin-panel">
+                            <div class="panel-header"
+                                style="display:flex;justify-content:space-between;align-items:center;">
+                                <div>
+                                    <h2>🚖 Professional Fleet</h2>
+                                    <p>All registered taxis</p>
+                                </div>
+                                <button class="btn btn-sm btn-dark" onclick="renderFleet()">↻ Refresh</button>
+                            </div>
+                            <div class="fleet-list" id="fleetList"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── GET A DRIVE TAB ─── -->
+            <div id="tab-drive" class="main-tab-content">
+                <div class="admin-grid">
+                    <div class="admin-col-left">
+
+                        <!-- Register Car -->
+                        <div class="admin-panel">
+                            <div class="panel-header">
+                                <h2>🚗 List Your Car</h2>
+                                <p>Set your location, times & price for hourly rental</p>
+                            </div>
+                            <form id="addCarForm" autocomplete="off">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Brand *</label>
+                                        <input type="text" id="carMakeInput" class="form-control" placeholder="e.g. VW"
+                                            required />
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Model *</label>
+                                        <input type="text" id="carModelInput" class="form-control"
+                                            placeholder="e.g. Golf 8" required />
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Year</label>
+                                        <input type="number" id="carYearInput" class="form-control" placeholder="2022"
+                                            min="2000" max="2026" />
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Plate *</label>
+                                        <input type="text" id="carPlateInput" class="form-control"
+                                            placeholder="01-123-BK" required />
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Color</label>
+                                        <input type="text" id="carColorInput" class="form-control" placeholder="Grey" />
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Your Name *</label>
+                                        <input type="text" id="carOwnerInput" class="form-control"
+                                            placeholder="Owner name" required />
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Location (Where is your car?) *</label>
+                                    <input type="text" id="carLocInput" class="form-control"
+                                        placeholder="e.g. Dardania, Prishtina" required />
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Available From *</label>
+                                        <input type="time" id="carFromInput" class="form-control" value="08:00"
+                                            required />
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Available Until *</label>
+                                        <input type="time" id="carToInput" class="form-control" value="20:00"
+                                            required />
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Price per Hour (€) *</label>
+                                    <input type="number" id="carPriceInput" class="form-control" placeholder="e.g. 15"
+                                        min="1" required />
+                                </div>
+                                <div class="form-group">
+                                    <label>Car Photo URL</label>
+                                    <input type="url" id="carImgInput" class="form-control"
+                                        placeholder="https://images.unsplash.com/..." />
+                                </div>
+                                <div class="form-group">
+                                    <label>Description</label>
+                                    <textarea id="carDescInput" class="form-control" rows="3"
+                                        placeholder="Tell us about your car..."></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-full">🚗 List My Car</button>
+                            </form>
+                        </div>
+
+                        <!-- Post Carpool -->
+                        <div class="admin-panel">
+                            <div class="panel-header">
+                                <h2>👥 Post a Carpool Trip</h2>
+                                <p>Going somewhere? Share spare seats with others</p>
+                            </div>
+                            <form id="addPoolForm" autocomplete="off">
+                                <div class="form-group">
+                                    <label>Event / Destination *</label>
+                                    <input type="text" id="poolDestInput" class="form-control"
+                                        placeholder="e.g. Saturday Night Concert" required />
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Date *</label>
+                                        <input type="text" id="poolDateInput" class="form-control"
+                                            placeholder="e.g. Saturday" required />
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Departure Time *</label>
+                                        <input type="time" id="poolTimeInput" class="form-control" required />
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Your Car / Model</label>
+                                    <input type="text" id="poolCarInput" class="form-control"
+                                        placeholder="e.g. Mercedes C-Class" />
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Free Seats *</label>
+                                        <input type="number" id="poolSeatsInput" class="form-control" placeholder="3"
+                                            min="1" max="8" required />
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Price per Seat (€) *</label>
+                                        <input type="number" id="poolPriceInput" class="form-control" placeholder="5"
+                                            min="0" required />
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Your Name *</label>
+                                    <input type="text" id="poolDriverInput" class="form-control" placeholder="Your name"
+                                        required />
+                                </div>
+                                <button type="submit" class="btn btn-gold btn-full">👥 Post My Trip</button>
+                            </form>
+                        </div>
+
+                    </div>
+
+                    <div style="display:flex;flex-direction:column;gap:24px;">
+                        <!-- Car Inventory -->
+                        <div class="admin-panel">
+                            <div class="panel-header"
+                                style="display:flex;justify-content:space-between;align-items:center;">
+                                <div>
+                                    <h2>🚗 Private Car Inventory</h2>
+                                    <p>Cars available for hourly rental</p>
+                                </div>
+                                <button class="btn btn-sm btn-dark" onclick="renderCars()">↻</button>
+                            </div>
+                            <div class="fleet-list" id="carList"></div>
+                        </div>
+
+                        <!-- Active Carpools -->
+                        <div class="admin-panel">
+                            <div class="panel-header"
+                                style="display:flex;justify-content:space-between;align-items:center;">
+                                <div>
+                                    <h2>👥 Active Carpool Trips</h2>
+                                    <p>Posted event rides seeking passengers</p>
+                                </div>
+                                <button class="btn btn-sm btn-dark" onclick="renderPools()">↻</button>
+                            </div>
+                            <div class="fleet-list" id="poolList"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ── ALL RESERVATIONS TAB ─── -->
+            <div id="tab-reservations" class="main-tab-content">
+                <div class="admin-panel">
+                    <div class="panel-header">
+                        <h2>📋 All Reservations</h2>
+                        <p>Every booking across taxis, car rentals, carpools and events</p>
+                    </div>
+                    <div class="res-sub-tabs">
+                        <button class="res-sub-tab active" id="resSub-all" onclick="filterRes('all')">All</button>
+                        <button class="res-sub-tab" id="resSub-taxi" onclick="filterRes('taxi')">🚕 Taxi</button>
+                        <button class="res-sub-tab" id="resSub-car" onclick="filterRes('car_rental')">🚗 Car
+                            Rental</button>
+                        <button class="res-sub-tab" id="resSub-pool" onclick="filterRes('carpool')">👥 Carpool</button>
+                        <button class="res-sub-tab" id="resSub-event" onclick="filterRes('event')">📅 Events</button>
+                    </div>
+                    <div id="resList"></div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer
+        style="background:var(--dark-2); border-top: 1px solid rgba(255,255,255,0.06); padding: 30px 0; text-align:center;">
+        <div class="container">
+            <p style="color:rgba(255,255,255,0.3); font-size:13px;">© 2024 CityRide Unified Mobility — <a
+                    href="index.html" style="color:rgba(255,255,255,0.5);text-decoration:none;">Back to Home</a></p>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="i18n.js"></script>
+    <script>
+        // ── Navbar ─────────────────────────────────────────
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 40));
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        if (hamburger) hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+
+        // ── Main Tab Switcher ──────────────────────────────
+        function switchMainTab(tabId) {
+            document.querySelectorAll('.main-tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.main-tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('tab-' + tabId).classList.add('active');
+            document.getElementById('mainTab-' + tabId).classList.add('active');
+        }
+
+        // ── Stats ──────────────────────────────────────────
+        function updateStats() {
+            const taxis = DataStore.getTaxis();
+            document.getElementById('dashTotalTaxis').textContent = taxis.length;
+            document.getElementById('dashAvailTaxis').textContent = taxis.filter(t => t.status === 'available').length;
+            document.getElementById('dashTotalCars').textContent = DataStore.getCars().length;
+            document.getElementById('dashTotalPools').textContent = DataStore.getCarpools().length;
+            const allRes = DataStore.getReservations().length + DataStore.getEventReservations().length;
+            document.getElementById('dashTotalRes').textContent = allRes;
+        }
+
+        // ── Fleet Render ───────────────────────────────────
+        function renderFleet() {
+            const list = document.getElementById('fleetList');
+            const taxis = DataStore.getTaxis();
+            if (!taxis.length) { list.innerHTML = '<div class="empty-list">No taxis registered yet.</div>'; return; }
+            list.innerHTML = taxis.map(t => `
+                <div class="fleet-row">
+                    <div class="fleet-row-info">
+                        <strong>${t.id} — ${t.driver}</strong>
+                        <small>📍 ${t.location}</small>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                        <span class="fleet-row-badge ${t.status === 'available' ? 'avail' : 'busy'}">
+                            ${t.status === 'available' ? '● Available' : '● Busy'}
+                        </span>
+                        <button onclick="deleteTaxi('${t.id}')" class="btn btn-sm btn-danger">🗑</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ── Cars Render ────────────────────────────────────
+        function renderCars() {
+            const list = document.getElementById('carList');
+            const cars = DataStore.getCars();
+            if (!cars.length) { list.innerHTML = '<div class="empty-list">No cars listed yet. Add yours above!</div>'; return; }
+            list.innerHTML = cars.map(c => `
+                <div class="fleet-row">
+                    <div style="display:flex;gap:12px;align-items:center;">
+                        <img src="${c.img}" style="width:40px;height:40px;border-radius:6px;object-fit:cover;background:#222;" 
+                             onerror="this.src='https://images.unsplash.com/photo-1549317661-bd32c8ce0729?w=100&q=70'">
+                        <div class="fleet-row-info">
+                            <strong>${c.make} ${c.model} (${c.plate})</strong>
+                            <small>📍 ${c.location} &bull; 🕒 ${c.availableFrom}–${c.availableTo} &bull; €${c.pricePerHour}/hr</small>
+                            ${c.description ? `<div style="font-size:11px;color:rgba(255,255,255,0.4);margin-top:4px;">"${c.description}"</div>` : ''}
+                        </div>
+                    </div>
+                    <button onclick="deleteCar('${c.id}')" class="btn btn-sm btn-danger">🗑</button>
+                </div>
+            `).join('');
+        }
+
+        // ── Pools Render ───────────────────────────────────
+        function renderPools() {
+            const list = document.getElementById('poolList');
+            const pools = DataStore.getCarpools();
+            if (!pools.length) { list.innerHTML = '<div class="empty-list">No carpool trips posted yet. Add one above!</div>'; return; }
+            list.innerHTML = pools.map(p => `
+                <div class="fleet-row">
+                    <div class="fleet-row-info">
+                        <strong>→ ${p.destination}</strong>
+                        <small>📅 ${p.date} ${p.time} &bull; 🪑 ${p.seats} seats &bull; €${p.pricePerPerson}/seat &bull; ${p.driver}</small>
+                    </div>
+                    <button onclick="deletePool('${p.id}')" class="btn btn-sm btn-danger">🗑</button>
+                </div>
+            `).join('');
+        }
+
+        // ── Reservations Render ────────────────────────────
+        let currentResFilter = 'all';
+
+        function filterRes(type) {
+            currentResFilter = type;
+            document.querySelectorAll('.res-sub-tab').forEach(b => b.classList.remove('active'));
+            document.getElementById('resSub-' + (type === 'car_rental' ? 'car' : type === 'carpool' ? 'pool' : type)).classList.add('active');
+            renderAllReservations();
+        }
+
+        function renderAllReservations() {
+            const list = document.getElementById('resList');
+            const taxiRes = DataStore.getReservations();
+            const eventRes = DataStore.getEventReservations();
+
+            // Combine and enrich event reservations
+            const allEventsMapped = eventRes.map(e => ({ ...e, type: 'event' }));
+            let combined = [...taxiRes, ...allEventsMapped];
+
+            if (currentResFilter !== 'all') {
+                combined = combined.filter(r => r.type === currentResFilter);
+            }
+
+            if (!combined.length) {
+                list.innerHTML = '<div class="empty-list" style="padding:40px;text-align:center;color:rgba(255,255,255,0.3)">No reservations found for this category.</div>';
+                return;
+            }
+
+            combined.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+            list.innerHTML = combined.map(r => {
+                const type = r.type || 'taxi';
+                const cls = type === 'event' ? 'type-event' : type === 'car_rental' ? 'type-car' : type === 'carpool' ? 'type-pool' : '';
+
+                let title = '', meta = '';
+
+                if (type === 'event') {
+                    title = `📅 ${r.firstName || ''} ${r.lastName || ''} — Event Transfer`;
+                    meta = `Destination: ${r.destination} &bull; Date: ${r.date} &bull; Phone: ${r.phone}`;
+                } else if (type === 'car_rental') {
+                    title = `🚗 ${r.renterName || '—'} — Rented ${r.carName || '?'}`;
+                    meta = `Time: ${r.timeFrom}–${r.timeTo} &bull; Location: ${r.location} &bull; Phone: ${r.phone}`;
+                } else if (type === 'carpool') {
+                    title = `👥 ${r.guestName || '—'} — Carpool to ${r.destination}`;
+                    meta = `Date: ${r.date} ${r.time} &bull; Seats: ${r.seatsBooked} &bull; Total: €${r.totalCost} &bull; Phone: ${r.phone}`;
+                } else {
+                    title = `🚕 Taxi Ride — ${r.pickup || r.taxiId || '?'}`;
+                    meta = `Driver: ${r.taxiDriver || '—'} &bull; Phone: ${r.phone || '—'} &bull; Source: ${r.source || 'Online'}`;
+                }
+
+                const ts = r.timestamp ? new Date(r.timestamp).toLocaleString() : '—';
+
+                return `
+                    <div class="res-card ${cls}">
+                        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+                            <div class="res-card-title">${title}</div>
+                            <span class="res-status">${r.status || 'pending'}</span>
+                        </div>
+                        <div class="res-card-meta">${meta}</div>
+                        <div class="res-card-meta" style="margin-top:6px;">📋 ID: <strong style="color:rgba(255,255,255,0.7)">${r.id}</strong> &bull; 🕒 ${ts}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ── Delete handlers ────────────────────────────────
+        window.deleteTaxi = (id) => { if (confirm('Remove this taxi?')) { DataStore.removeTaxi(id); renderFleet(); updateStats(); } };
+        window.deleteCar = (id) => { if (confirm('Remove this car listing?')) { DataStore.removeCar(id); renderCars(); updateStats(); } };
+        window.deletePool = (id) => { if (confirm('Remove this carpool trip?')) { DataStore.removeCarpool(id); renderPools(); updateStats(); } };
+
+        // ── Form: Add Taxi ─────────────────────────────────
+        document.getElementById('addTaxiForm').addEventListener('submit', e => {
+            e.preventDefault();
+            DataStore.addTaxi({
+                id: document.getElementById('taxiIdInput').value.trim(),
+                driver: document.getElementById('taxiDriverInput').value.trim(),
+                location: document.getElementById('taxiLocationInput').value.trim(),
+                status: 'available', lat: 42.66, lng: 21.16, destination: null, etaMinutes: null
+            });
+            e.target.reset();
+            renderFleet();
+            updateStats();
+            showToast('✅ Taxi added to fleet!');
+        });
+
+        // ── Form: Add Car ──────────────────────────────────
+        document.getElementById('addCarForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const make = document.getElementById('carMakeInput').value.trim();
+            const model = document.getElementById('carModelInput').value.trim();
+            DataStore.addCar({
+                make, model,
+                year: parseInt(document.getElementById('carYearInput').value) || new Date().getFullYear(),
+                plate: document.getElementById('carPlateInput').value.trim(),
+                color: document.getElementById('carColorInput').value.trim() || 'White',
+                owner: document.getElementById('carOwnerInput').value.trim(),
+                location: document.getElementById('carLocInput').value.trim(),
+                availableFrom: document.getElementById('carFromInput').value,
+                availableTo: document.getElementById('carToInput').value,
+                pricePerHour: parseFloat(document.getElementById('carPriceInput').value),
+                description: document.getElementById('carDescInput').value.trim(),
+                img: document.getElementById('carImgInput').value.trim() || 'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=400&q=80',
+                rating: 5.0
+            });
+            e.target.reset();
+            renderCars();
+            updateStats();
+            showToast('✅ Car listed successfully!');
+        });
+
+        // ── Form: Add Carpool ──────────────────────────────
+        document.getElementById('addPoolForm').addEventListener('submit', e => {
+            e.preventDefault();
+            DataStore.addCarpool({
+                destination: document.getElementById('poolDestInput').value.trim(),
+                date: document.getElementById('poolDateInput').value.trim(),
+                time: document.getElementById('poolTimeInput').value,
+                car: document.getElementById('poolCarInput').value.trim() || 'Personal Car',
+                seats: parseInt(document.getElementById('poolSeatsInput').value),
+                pricePerPerson: parseFloat(document.getElementById('poolPriceInput').value),
+                driver: document.getElementById('poolDriverInput').value.trim(),
+                plate: ''
+            });
+            e.target.reset();
+            renderPools();
+            updateStats();
+            showToast('✅ Carpool trip posted!');
+        });
+
+        // ── Toast helper ───────────────────────────────────
+        function showToast(msg) {
+            const c = document.getElementById('toastContainer');
+            const t = document.createElement('div');
+            t.className = 'toast';
+            t.innerHTML = msg;
+            c.appendChild(t);
+            setTimeout(() => t.remove(), 3500);
+        }
+
+        // ── Initial Load ───────────────────────────────────
+        updateStats();
+        renderFleet();
+        renderCars();
+        renderPools();
+        renderAllReservations();
+    </script>
+
+</body>
+
+</html>

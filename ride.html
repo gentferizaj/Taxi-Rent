@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Get a Taxi – CityRide Taxi & Event Transport</title>
+    <meta name="description"
+        content="Need a driver in Prishtina? Book an instant taxi or reserve professional transport for your event, wedding, or airport transfer." />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="index.css" />
+    <style>
+        /* ── GOLD / YELLOW THEME ──────────────────────────── */
+        :root {
+            --ride-gold: #FFD700;
+            --ride-gold-soft: rgba(255, 215, 0, 0.12);
+            --ride-gold-glow: rgba(255, 215, 0, 0.35);
+        }
+
+        /* ── PAGE HERO ────────────────────────────────────── */
+        .ride-hero {
+            position: relative;
+            padding: 130px 0 70px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .ride-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .ride-hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--ride-gold-soft);
+            color: var(--ride-gold);
+            border: 1px solid var(--ride-gold-glow);
+            padding: 7px 18px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 24px;
+        }
+
+        .ride-hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(36px, 5.5vw, 64px);
+            font-weight: 900;
+            letter-spacing: -2px;
+            line-height: 1.08;
+            margin-bottom: 18px;
+        }
+
+        .ride-hero h1 span {
+            color: var(--ride-gold);
+        }
+
+        .ride-hero p {
+            font-size: 17px;
+            color: rgba(255, 255, 255, 0.55);
+            max-width: 520px;
+            margin: 0 auto 36px;
+            line-height: 1.7;
+        }
+
+        /* ── CHOICE CARDS ─────────────────────────────────── */
+        .ride-choice-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 28px;
+            max-width: 980px;
+            margin: 0 auto;
+            padding-bottom: 80px;
+        }
+
+        .ride-choice-card {
+            border-radius: 28px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            background: rgba(255, 255, 255, 0.03);
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        .ride-choice-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .ride-choice-card.taxi::before {
+            background: radial-gradient(circle at 80% 20%, rgba(255, 215, 0, 0.1) 0%, transparent 60%);
+        }
+
+        .ride-choice-card.event::before {
+            background: radial-gradient(circle at 20% 80%, rgba(255, 77, 0, 0.1) 0%, transparent 60%);
+        }
+
+        .ride-choice-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 215, 0, 0.3);
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+        }
+
+        .ride-choice-card:hover::before {
+            opacity: 1;
+        }
+
+        .ride-card-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 28px;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .ride-card-icon.yellow {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 215, 0, 0.05));
+            border: 1px solid rgba(255, 215, 0, 0.25);
+        }
+
+        .ride-card-icon.orange {
+            background: linear-gradient(135deg, rgba(255, 77, 0, 0.2), rgba(255, 77, 0, 0.05));
+            border: 1px solid rgba(255, 77, 0, 0.25);
+        }
+
+        .ride-card-tag {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .ride-card-tag.yellow {
+            color: var(--ride-gold);
+        }
+
+        .ride-card-tag.orange {
+            color: #FF4D00;
+        }
+
+        .ride-card-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 26px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .ride-card-desc {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.5);
+            line-height: 1.7;
+            margin-bottom: 28px;
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .ride-card-features {
+            list-style: none;
+            margin-bottom: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .ride-card-features li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .ride-card-features li .feat-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .feat-dot.yellow {
+            background: var(--ride-gold);
+        }
+
+        .feat-dot.orange {
+            background: #FF4D00;
+        }
+
+        .ride-card-cta {
+            padding: 15px 24px;
+            border-radius: 16px;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            position: relative;
+            z-index: 1;
+        }
+
+        .ride-card-cta.yellow {
+            background: var(--ride-gold);
+            color: #000;
+        }
+
+        .ride-card-cta.yellow:hover {
+            background: #e6c200;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(255, 215, 0, 0.4);
+        }
+
+        .ride-card-cta.orange {
+            background: #FF4D00;
+            color: #fff;
+        }
+
+        .ride-card-cta.orange:hover {
+            background: #e64600;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(255, 77, 0, 0.4);
+        }
+
+        /* ── LIVE TAXI STRIP ──────────────────────────────── */
+        .live-strip {
+            background: var(--dark-2);
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 48px 0;
+            margin-bottom: 0;
+        }
+
+        .live-strip-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+
+        .live-strip-left h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .live-strip-left h2 span {
+            color: var(--ride-gold);
+        }
+
+        .live-strip-left p {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.45);
+        }
+
+        .live-taxis-mini {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .live-taxi-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 14px;
+            font-size: 13px;
+            font-weight: 600;
+            border: 1px solid;
+        }
+
+        .live-taxi-chip.avail {
+            background: rgba(16, 185, 129, 0.08);
+            border-color: rgba(16, 185, 129, 0.25);
+            color: #10B981;
+        }
+
+        .live-taxi-chip.busy {
+            background: rgba(239, 68, 68, 0.07);
+            border-color: rgba(239, 68, 68, 0.2);
+            color: #EF4444;
+        }
+
+        .taxi-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: currentColor;
+            animation: pulse 2s infinite;
+        }
+
+        /* ── EVENT RESERVATIONS STRIP ─────────────────────── */
+        .event-strip {
+            padding: 80px 0;
+        }
+
+        .event-strip-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .event-strip-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 77, 0, 0.1);
+            color: #FF4D00;
+            border: 1px solid rgba(255, 77, 0, 0.25);
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 16px;
+        }
+
+        .event-strip-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(24px, 3.5vw, 38px);
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .event-strip-title span {
+            color: #FF4D00;
+        }
+
+        .event-strip-sub {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.45);
+            margin-top: 10px;
+        }
+
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .event-type-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 24px;
+            padding: 32px;
+            text-align: center;
+            transition: all 0.35s;
+        }
+
+        .event-type-card:hover {
+            border-color: rgba(255, 77, 0, 0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        }
+
+        .event-type-icon {
+            font-size: 40px;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .event-type-name {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .event-type-desc {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.45);
+            line-height: 1.65;
+        }
+
+        /* ── FOOTER ───────────────────────────────────────── */
+        .ride-footer {
+            background: var(--dark-2);
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 40px;
+            text-align: center;
+        }
+
+        .ride-footer p {
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 13px;
+        }
+
+        .ride-footer a {
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .ride-footer a:hover {
+            color: var(--yellow);
+        }
+
+        /* ── AI CHAT WIDGET ───────────────────────────────── */
+        .ai-chat-header-info p::before {
+            content: '';
+        }
+
+        /* ── RESPONSIVE ───────────────────────────────────── */
+        @media (max-width: 768px) {
+            .ride-choice-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .live-strip-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .live-taxis-mini {
+                justify-content: center;
+            }
+
+            .ride-choice-card {
+                padding: 30px 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="nav-logo">
+            <div class="logo-icon">🚕</div>
+            <span class="logo-text">City<span>Ride</span></span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html" data-en="Home" data-sq="Ballina">Home</a></li>
+            <li><a href="drive.html" data-en="Get a Drive" data-sq="Merr një Makinë">Get a Drive</a></li>
+            <li><a href="ride.html" class="active" data-en="Get a Taxi" data-sq="Merr Taksi">Get a Taxi</a></li>
+            <li><a href="admin.html" class="nav-cta" data-en="Admin Panel" data-sq="Paneli Admin">Admin Panel</a></li>
+        </ul>
+        <div class="lang-switch">
+            <button class="lang-btn active" onclick="setLang('en')">EN</button>
+            <span class="lang-divider">|</span>
+            <button class="lang-btn" onclick="setLang('sq')">SQ</button>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Open menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- TOAST -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- HERO -->
+    <section class="ride-hero">
+        <div class="container">
+            <div class="ride-hero-badge">
+                <span>🚕</span>
+                <span data-en="Professional Driver Services" data-sq="Shërbime Profesionale Shoferi">Professional Driver
+                    Services</span>
+            </div>
+            <h1 data-en="Your Ride,<br><span>On Demand.</span>" data-sq="Udhëtimi Yt,<br><span>Kur Dëshiron.</span>">
+                Your Ride,<br><span>On Demand.</span>
+            </h1>
+            <p data-en="Need to get somewhere fast? Book an instant taxi — or reserve professional transport for your special event."
+                data-sq="Duhet të shkoni diku shpejt? Rezervoni një taksi të menjëhershme — ose rezervoni transport profesional për ngjarjen tuaj speciale.">
+                Need to get somewhere fast? Book an instant taxi — or reserve professional transport for your special
+                event.
+            </p>
+        </div>
+    </section>
+
+    <!-- CHOICE CARDS -->
+    <section class="section" style="padding-top: 0; padding-bottom: 60px;">
+        <div class="container">
+            <div class="ride-choice-grid">
+
+                <!-- Instant Taxi -->
+                <a href="availability.html" class="ride-choice-card taxi">
+                    <div class="ride-card-icon yellow">🚕</div>
+                    <div class="ride-card-tag yellow" data-en="Instant Booking" data-sq="Rezervim i Menjëhershëm">
+                        Instant Booking</div>
+                    <div class="ride-card-title" data-en="Instant Taxi" data-sq="Taksi e Menjëhershme">Instant Taxi
+                    </div>
+                    <p class="ride-card-desc"
+                        data-en="See which taxis are available right now, near your location. Book in seconds, tracked in real time."
+                        data-sq="Shikoni se cilat taksi janë të disponueshme tani, pranë lokacionit tuaj. Rezervoni në sekonda, gjurmohen në kohë reale.">
+                        See which taxis are available right now, near your location. Book in seconds, tracked in real
+                        time.
+                    </p>
+                    <ul class="ride-card-features">
+                        <li><span class="feat-dot yellow"></span><span data-en="Live taxi availability map"
+                                data-sq="Hartë live e disponueshmërisë së taksive">Live taxi availability map</span>
+                        </li>
+                        <li><span class="feat-dot yellow"></span><span data-en="Instant confirmation"
+                                data-sq="Konfirmim i menjëhershëm">Instant confirmation</span></li>
+                        <li><span class="feat-dot yellow"></span><span data-en="Real-time driver tracking"
+                                data-sq="Gjurmim i shoferit në kohë reale">Real-time driver tracking</span></li>
+                        <li><span class="feat-dot yellow"></span><span data-en="Available 24/7"
+                                data-sq="Në dispozicion 24/7">Available 24/7</span></li>
+                    </ul>
+                    <div class="ride-card-cta yellow">
+                        🚕 &nbsp; <span data-en="See Available Taxis →" data-sq="Shiko Taksitë →">See Available Taxis
+                            →</span>
+                    </div>
+                </a>
+
+                <!-- Event / Premium Transport -->
+                <a href="reserve-event.html" class="ride-choice-card event">
+                    <div class="ride-card-icon orange">📅</div>
+                    <div class="ride-card-tag orange" data-en="Premium Transport" data-sq="Transport Premium">Premium
+                        Transport</div>
+                    <div class="ride-card-title" data-en="Event Reservation" data-sq="Rezervim Ngjarjeje">Event
+                        Reservation</div>
+                    <p class="ride-card-desc"
+                        data-en="Plan ahead. Reserve professional vehicles and chauffeurs for weddings, corporate events, concerts, or airport transfers."
+                        data-sq="Planifikoni paraprakisht. Rezervoni automjete profesionale dhe shoferë për dasma, ngjarje korporative, koncerte ose transferta aeroporti.">
+                        Plan ahead. Reserve professional vehicles and chauffeurs for weddings, corporate events,
+                        concerts, or airport transfers.
+                    </p>
+                    <ul class="ride-card-features">
+                        <li><span class="feat-dot orange"></span><span data-en="Scheduled pickup"
+                                data-sq="Marrje e planifikuar">Scheduled pickup</span></li>
+                        <li><span class="feat-dot orange"></span><span data-en="Professional chauffeurs"
+                                data-sq="Shoferë profesionistë">Professional chauffeurs</span></li>
+                        <li><span class="feat-dot orange"></span><span data-en="Premium & luxury vehicles"
+                                data-sq="Automjete premium dhe luksoze">Premium & luxury vehicles</span></li>
+                        <li><span class="feat-dot orange"></span><span data-en="Fleet coordination for groups"
+                                data-sq="Koordinimi i flotës për grupe">Fleet coordination for groups</span></li>
+                    </ul>
+                    <div class="ride-card-cta orange">
+                        📅 &nbsp; <span data-en="Book Event Transport →" data-sq="Rezervo Transport Ngjarjeje →">Book
+                            Event Transport →</span>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- LIVE TAXIS STRIP -->
+    <section class="live-strip">
+        <div class="container">
+            <div class="live-strip-inner">
+                <div class="live-strip-left">
+                    <h2 data-en="🔴 Live Taxi <span>Fleet Status</span>"
+                        data-sq="🔴 Statusi Live i <span>Flotës</span>">🔴 Live Taxi <span>Fleet Status</span></h2>
+                    <p data-en="Updated in real-time. Click 'See Available Taxis' to book."
+                        data-sq="Përditësuar në kohë reale. Klikoni 'Shiko Taksitë' për të rezervuar.">Updated in
+                        real-time. Click "See Available Taxis" to book.</p>
+                </div>
+                <div id="liveTaxiChips" class="live-taxis-mini">
+                    <!-- Filled by JS -->
+                </div>
+                <a href="availability.html" class="btn btn-primary">
+                    <span data-en="See Full Fleet →" data-sq="Shiko Flotën e Plotë →">See Full Fleet →</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- EVENT TYPES SECTION -->
+    <section class="event-strip">
+        <div class="container">
+            <div class="event-strip-header">
+                <div class="event-strip-tag">📅 Supported Events</div>
+                <h2 class="event-strip-title" data-en="We Drive You to <span>Every Occasion</span>"
+                    data-sq="Ju Çojmë në <span>Çdo Ngjarje</span>">We Drive You to <span>Every Occasion</span></h2>
+                <p class="event-strip-sub"
+                    data-en="From intimate gatherings to large corporate events — we've got your transportation covered."
+                    data-sq="Nga takimet intime deri te ngjarjet e mëdha korporative — transportin tuaj e mbuluam ne.">
+                    From intimate gatherings to large corporate events — we've got your transportation covered.</p>
+            </div>
+
+            <div class="event-grid">
+                <div class="event-type-card">
+                    <span class="event-type-icon">💒</span>
+                    <div class="event-type-name" data-en="Weddings" data-sq="Dasma">Weddings</div>
+                    <p class="event-type-desc"
+                        data-en="Elegant transport for the bride, groom, and guests. Full fleet coordination available."
+                        data-sq="Transport elegant për nusën, dhëndrin dhe mysafirët. Koordinimi i plotë i flotës.">
+                        Elegant transport for the bride, groom, and guests. Full fleet coordination available.</p>
+                </div>
+                <div class="event-type-card">
+                    <span class="event-type-icon">🎤</span>
+                    <div class="event-type-name" data-en="Concerts" data-sq="Koncerte">Concerts</div>
+                    <p class="event-type-desc"
+                        data-en="Get there on time and get home safely. Group rides available for concerts and festivals."
+                        data-sq="Arrini në kohë dhe kthehuni në shtëpi me siguri. Udhëtime grupore për koncerte.">Get
+                        there on time and get home safely. Group rides available for concerts and festivals.</p>
+                </div>
+                <div class="event-type-card">
+                    <span class="event-type-icon">✈️</span>
+                    <div class="event-type-name" data-en="Airport Transfers" data-sq="Transferta Aeroporti">Airport
+                        Transfers</div>
+                    <p class="event-type-desc"
+                        data-en="Never miss a flight. We track your schedule and ensure punctual pickups every time."
+                        data-sq="Mos humbisni asnjë fluturim. Ne gjurmojmë orarin tuaj dhe sigurojmë marrje pikëpërdore.">
+                        Never miss a flight. We track your schedule and ensure punctual pickups every time.</p>
+                </div>
+                <div class="event-type-card">
+                    <span class="event-type-icon">💼</span>
+                    <div class="event-type-name" data-en="Corporate Events" data-sq="Ngjarje Korporative">Corporate
+                        Events</div>
+                    <p class="event-type-desc"
+                        data-en="Professional, discreet, and always on time. Perfect for VIP guests and business travel."
+                        data-sq="Profesional, diskret dhe gjithmonë në kohë. Perfekt për mysafirë VIP dhe udhëtime biznesi.">
+                        Professional, discreet, and always on time. Perfect for VIP guests and business travel.</p>
+                </div>
+                <div class="event-type-card">
+                    <span class="event-type-icon">🎓</span>
+                    <div class="event-type-name" data-en="Graduations" data-sq="Maturedime">Graduations</div>
+                    <p class="event-type-desc"
+                        data-en="Celebrate your milestone in style. Premium transport to and from graduation ceremonies."
+                        data-sq="Festoni momentin tuaj me stil. Transport premium për dhe nga ceremonitë e diplomimit.">
+                        Celebrate your milestone in style. Premium transport to and from graduation ceremonies.</p>
+                </div>
+                <div class="event-type-card">
+                    <span class="event-type-icon">🎉</span>
+                    <div class="event-type-name" data-en="Private Parties" data-sq="Festa Private">Private Parties</div>
+                    <p class="event-type-desc"
+                        data-en="Plan a night out without the stress. Safe, reliable transport for you and your group."
+                        data-sq="Planifikoni natën pa stres. Transport i sigurt dhe i besueshëm për ju dhe grupin tuaj.">
+                        Plan a night out without the stress. Safe, reliable transport for you and your group.</p>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div style="text-align:center; margin-top: 52px;">
+                <a href="reserve-event.html" class="btn btn-lg"
+                    style="background: linear-gradient(135deg, #FF4D00, #e64600); color: #fff; box-shadow: 0 8px 30px rgba(255,77,0,0.3);">
+                    📅 &nbsp; <span data-en="Reserve Event Transport" data-sq="Rezervo Transport Ngjarjeje">Reserve
+                        Event Transport</span>
+                </a>
+                &nbsp;&nbsp;
+                <a href="availability.html" class="btn btn-lg btn-secondary" style="margin-top: 12px;">
+                    🚕 &nbsp; <span data-en="Book Instant Taxi" data-sq="Rezervo Taksi të Menjëhershme">Book Instant
+                        Taxi</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="ride-footer">
+        <div class="container">
+            <p>© 2024 <a href="index.html">CityRide</a> — Kosovo's Unified Mobility Platform. &nbsp;|&nbsp; <a
+                    href="drive.html">Get a Drive</a></p>
+        </div>
+    </footer>
+
+    <!-- AI CHAT WIDGET -->
+    <button class="ai-chat-toggle" id="aiChatToggle" aria-label="Open AI assistant">
+        <span class="chat-open-icon">🤖</span>
+        <span class="chat-close-icon">✕</span>
+    </button>
+    <div class="ai-chat-widget" id="aiChatWidget">
+        <div class="ai-chat-header">
+            <div class="ai-avatar">🤖</div>
+            <div class="ai-chat-header-info">
+                <h3 data-en="Max – CityRide AI" data-sq="Max – CityRide AI">Max – CityRide AI</h3>
+                <p data-en="Online · Ready to help" data-sq="Online · Gati për të ndihmuar">Online · Ready to help</p>
+            </div>
+        </div>
+        <div class="ai-messages" id="aiMessages"></div>
+        <div class="ai-chat-input">
+            <input type="text" id="aiInput" placeholder="Type your message…" autocomplete="off" />
+            <button class="ai-send-btn" id="aiSendBtn" aria-label="Send">➤</button>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="ai-agent.js"></script>
+    <script src="i18n.js"></script>
+    <script>
+        // ── Navbar scroll ──────────────────────────────────
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 40));
+
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        if (hamburger) hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+
+        // ── Live Taxi Chips ────────────────────────────────
+        function renderLiveTaxis() {
+            const taxis = DataStore.getTaxis().slice(0, 6);
+            const container = document.getElementById('liveTaxiChips');
+            container.innerHTML = taxis.map(t => `
+                <div class="live-taxi-chip ${t.status === 'available' ? 'avail' : 'busy'}">
+                    <span class="taxi-dot"></span>
+                    <strong>${t.id}</strong> &nbsp; ${t.driver.split(' ')[0]}
+                </div>
+            `).join('');
+        }
+
+        renderLiveTaxis();
+    </script>
+</body>
+
+</html>

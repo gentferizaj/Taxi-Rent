@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CityRide Taxi – Fast, Reliable Taxi Service</title>
+  <meta name="description"
+    content="CityRide Taxi – Your trusted taxi service for fast, safe, and reliable rides across the city. Book a taxi online or call us anytime." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="index.css" />
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon">🚕</div>
+      <span class="logo-text">City<span>Ride</span></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="active" data-en="Home" data-sq="Ballina">Home</a></li>
+      <li><a href="drive.html" data-en="Get a Drive" data-sq="Merr një Makinë">Get a Drive</a></li>
+      <li><a href="ride.html" data-en="Get a Taxi" data-sq="Merr Taksi">Get a Taxi</a></li>
+      <li><a href="admin.html" class="nav-cta" data-en="Admin Panel" data-sq="Paneli Admin">Admin Panel</a></li>
+    </ul>
+
+    <!-- LANGUAGE SWITCH -->
+    <div class="lang-switch">
+      <button class="lang-btn active" onclick="setLang('en')">EN</button>
+      <span class="lang-divider">|</span>
+      <button class="lang-btn" onclick="setLang('sq')">SQ</button>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- TOAST -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0729?w=1600&q=80&auto=format&fit=crop"
+        alt="City taxi at night" class="hero-img" />
+      <div class="hero-overlay"></div>
+      <div class="hero-gradient"></div>
+    </div>
+
+    <!-- WEATHER WIDGET -->
+    <div id="weatherWidget" class="weather-widget">
+      <div class="weather-loading">
+        <span class="weather-dot"></span>
+        <span data-en="Update: Fetching weather..." data-sq="Përditësimi: Duke marrë motin...">Update: Fetching
+          weather...</span>
+      </div>
+    </div>
+
+    <div class="hero-content container" style="text-align: center; max-width: 900px; padding-top: 40px;">
+      <div class="hero-badge" data-en="<span>🇽🇰</span> KOSOVO'S UNIFIED MOBILITY PLATFORM"
+        data-sq="<span>🇽🇰</span> PLATFORMA E UNIFIKUAR E LËVIZJES NË KOSOVË">
+        <span>🇽🇰</span> KOSOVO'S UNIFIED MOBILITY PLATFORM
+      </div>
+      <h1 class="hero-title" style="margin-left: auto; margin-right: auto;"
+        data-en="Two ways to move.<br /><span class='hero-title-accent'>One platform.</span>"
+        data-sq="Dy mënyra lëvizjeje.<br /><span class='hero-title-accent'>Një platformë.</span>">
+        Two ways to move.<br />
+        <span class="hero-title-accent">One platform.</span>
+      </h1>
+      <p class="hero-subtitle" style="margin-left: auto; margin-right: auto;"
+        data-en="Rent a car by the hour or call a taxi — all from a single app."
+        data-sq="Merrni një makinë me qira me orë ose thirrni një taksi — të gjitha nga një aplikacion i vetëm.">
+        Rent a car by the hour or call a taxi — all from a single app.
+      </p>
+
+      <div class="choice-grid">
+        <!-- Get a Drive -->
+        <a href="drive.html" class="choice-card drive glass glass-hover">
+          <div class="icon-box">🚗</div>
+          <h3 data-en="Get a Drive" data-sq="Merr një Makinë">Get a Drive</h3>
+          <p style="color: var(--yellow);" data-en="Rent local cars by the hour or book a seat in a carpool."
+            data-sq="Merrni makina lokale me qira me orë ose rezervoni një vend në udhëtim të përbashkët.">
+            Rent local cars by the hour or book a seat in a carpool.
+          </p>
+          <div class="cta-link" style="color: var(--yellow);">
+            <span data-en="Explore Cars" data-sq="Eksploro Makinat">Explore Cars</span> <span>→</span>
+          </div>
+        </a>
+
+        <!-- Get a Taxi -->
+        <a href="ride.html" class="choice-card ride glass glass-hover">
+          <div class="icon-box">🚖</div>
+          <h3 data-en="Get a Taxi" data-sq="Merr Taksi">Get a Taxi</h3>
+          <p style="color: var(--yellow);" data-en="Call an instant taxi or reserve professional transport for events."
+            data-sq="Thirrni një taksi të menjëhershme ose rezervoni transport profesional për ngjarje.">
+            Call an instant taxi or reserve professional transport for events.
+          </p>
+          <div class="cta-link" style="color: var(--yellow);">
+            <span data-en="Book a Ride" data-sq="Rezervo Udhëtimin">Book a Ride</span> <span>→</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Car registration note -->
+      <p
+        style="text-align: center; margin-top: 18px; font-size: 13px; color: rgba(255,255,255,0.38); letter-spacing: 0.2px;">
+        🔑 <span data-en="To add a car you must" data-sq="Për të shtuar një makinë duhet">To add a car you must</span>
+        <a href="admin.html" style="color: var(--yellow); font-weight: 700; text-decoration: none;"
+          data-en="Sign in and register your car" data-sq="Kyçuni dhe regjistroni makinën tuaj">Sign in and register
+          your car</a>.
+      </p>
+
+      <div class="hero-stats" style="justify-content: center; margin-bottom: 20px;">
+        <div class="hero-stat">
+          <span class="hero-stat-label" style="color: var(--green);" data-en="✓ Full Casco Insurance"
+            data-sq="✓ Sigurim Full Kasko">✓ Full Casco Insurance</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <span class="hero-stat-label" data-en="📍 Prishtina, RKS" data-sq="📍 Prishtinë, RKS">📍 Prishtina, RKS</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <span class="hero-stat-label" data-en="⭐ 4.9/5.0 Rating" data-sq="⭐ Vlerësimi 4.9/5.0">⭐ 4.9/5.0 Rating</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT RIBBON -->
+  <section class="contact-ribbon">
+    <div class="container">
+      <div class="contact-ribbon-inner">
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <p class="contact-label" data-en="Call Us Anytime" data-sq="Na Telefononi në Çdo Kohë">Call Us Anytime</p>
+            <a href="tel:+15551234567" class="contact-value">+1 (555) 123-4567</a>
+          </div>
+        </div>
+        <div class="contact-divider"></div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <p class="contact-label" data-en="Our Headquarters" data-sq="Selia Jonë">Our Headquarters</p>
+            <a href="https://maps.google.com/?q=123+Main+Street+Downtown" target="_blank" class="contact-value"
+              data-en="123 Main Street, Downtown" data-sq="Rruga Kryesore 123, Qendër">123 Main
+              Street, Downtown</a>
+          </div>
+        </div>
+        <div class="contact-divider"></div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <p class="contact-label" data-en="Email Support" data-sq="Mbështetje përmes Email-it">Email Support</p>
+            <a href="mailto:info@cityride.com" class="contact-value">info@cityride.com</a>
+          </div>
+        </div>
+        <div class="contact-divider"></div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <p class="contact-label" data-en="Service Hours" data-sq="Orari i Shërbimit">Service Hours</p>
+            <span class="contact-value" data-en="24 Hours, 7 Days" data-sq="24 Orë, 7 Ditë">24 Hours, 7 Days</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SECTION (visible on scroll) -->
+  <section class="cta-section section">
+    <div class="container">
+      <div class="cta-card">
+        <div class="cta-left">
+          <div class="cta-icon">🚕</div>
+          <div>
+            <h2 data-en="Ready to Ride?" data-sq="Gati për të Udhëtuar?">Ready to Ride?</h2>
+            <p data-en="Check live taxi availability and reserve your ride in seconds. No waiting, no hassle."
+              data-sq="Shikoni disponueshmërinë e taksive dhe rezervoni udhëtimin tuaj në sekonda. Pa pritje, pa trazira.">
+              Check live taxi availability and reserve your ride in seconds. No waiting, no hassle.</p>
+          </div>
+        </div>
+        <a href="availability.html" class="btn btn-primary btn-lg" id="main-cta-btn"
+          data-en="See Availability of Taxis →" data-sq="Shiko Disponueshmërinë e Taksive →">
+          See Availability of Taxis →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES SECTION -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag" data-en="What We Offer" data-sq="Çfarë Ofrojmë Ne">What We Offer</div>
+        <h2 class="section-title" data-en="Premium Taxi <span>Services</span>"
+          data-sq="Shërbime Premium të <span>Taksive</span>">Premium Taxi <span>Services</span></h2>
+        <p class="section-subtitle"
+          data-en="From quick city hops to airport transfers, we've got every ride covered — safely and on time."
+          data-sq="Nga lëvizjet e shpejta në qytet deri te transfertat në aeroport, ne mbulojmë çdo udhëtim — sigurt dhe në kohë.">
+          From quick city hops to airport transfers, we've got every ride covered — safely and
+          on time.</p>
+      </div>
+      <div class="grid-3">
+        <div class="service-card card">
+          <div class="service-icon">🏙️</div>
+          <h3 data-en="City Rides" data-sq="Udhëtime në Qytet">City Rides</h3>
+          <p data-en="Seamless transportation across every neighborhood. Quick pickups with professional drivers who know every street."
+            data-sq="Transport i pandërprerë në çdo lagje. Marrje të shpejta me shoferë profesionistë që njohin çdo rrugë.">
+            Seamless transportation across every neighborhood. Quick pickups with professional drivers who know every
+            street.</p>
+        </div>
+        <div class="service-card card">
+          <div class="service-icon">✈️</div>
+          <h3 data-en="Airport Transfers" data-sq="Transferta në Aeroport">Airport Transfers</h3>
+          <p data-en="Never miss a flight. We track delays and ensure you arrive on time, every time. All major airports covered."
+            data-sq="Mos e humbisni kurrë fluturimin. Ne gjurmojmë vonesat dhe sigurojmë që të arrini në kohë, çdo herë. Të gjitha aeroportet kryesore janë të mbuluara.">
+            Never miss a flight. We track delays and ensure you arrive on time, every time. All major airports covered.
+          </p>
+        </div>
+        <div class="service-card card">
+          <div class="service-icon">🌙</div>
+          <h3 data-en="Night Service" data-sq="Shërbimi i Natës">Night Service</h3>
+          <p data-en="Available 24/7 including late nights and early mornings. Safety and reliability no matter the hour."
+            data-sq="Në dispozicion 24/7 duke përfshirë netët e vona dhe mëngjeset e hershme. Siguria dhe besueshmëria pavarësisht orës.">
+            Available 24/7 including late nights and early mornings. Safety and reliability no matter the hour.</p>
+        </div>
+        <div class="service-card card">
+          <div class="service-icon">💼</div>
+          <h3 data-en="Business Class" data-sq="Klasa e Biznesit">Business Class</h3>
+          <p data-en="Premium vehicles for corporate clients. Punctual, professional, and discreet — for your executive travel needs."
+            data-sq="Automjete premium për klientët korporativë. Punktual, profesionist dhe diskret — për nevojat tuaja të udhëtimit ekzekutiv.">
+            Premium vehicles for corporate clients. Punctual, professional, and discreet — for your executive travel
+            needs.</p>
+        </div>
+        <div class="service-card card">
+          <div class="service-icon">👨‍👩‍👧</div>
+          <h3 data-en="Family Rides" data-sq="Udhëtime Familjare">Family Rides</h3>
+          <p data-en="Spacious vehicles with child-friendly options. Comfortable for groups of all sizes with extra luggage space."
+            data-sq="Automjete të hapura me opsione miqësore për fëmijët. Rehatshme për grupe të të gjitha madhësive me hapësirë shtesë për bagazh.">
+            Spacious vehicles with child-friendly options. Comfortable for groups of all sizes with extra luggage
+            space.</p>
+        </div>
+        <div class="service-card card">
+          <div class="service-icon">📱</div>
+          <h3 data-en="Live Booking" data-sq="Rezervim Live">Live Booking</h3>
+          <p data-en="Reserve a taxi in real-time from our website. Instant confirmation and automatic assignment to the nearest driver."
+            data-sq="Rezervoni një taksi në kohë reale nga uebfaqja jonë. Konfirmim i menjëhershëm dhe caktim automatik te shoferi më i afërt.">
+            Reserve a taxi in real-time from our website. Instant confirmation and automatic assignment to the nearest
+            driver.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST/STATS SECTION -->
+  <section class="trust-section section">
+    <div class="container">
+      <div class="trust-inner">
+        <div class="trust-left">
+          <div class="section-tag" data-en="Why Choose CityRide" data-sq="Pse të Zgjidhni CityRide">Why Choose CityRide
+          </div>
+          <h2 class="section-title" style="text-align:left" data-en="15 Years of <br /><span>Trusted Service</span>"
+            data-sq="15 Vite <br /><span>Shërbim i Besueshëm</span>">15 Years of <br /><span>Trusted Service</span></h2>
+          <p style="color:rgba(255,255,255,0.55);font-size:16px;line-height:1.8;margin-bottom:32px;"
+            data-en="Since our founding in 2010, CityRide has been the city's go-to taxi service. We take pride in our punctuality, driver professionalism, and commitment to customer safety. Every ride is covered by full insurance and GPS tracking."
+            data-sq="Që nga themelimi ynë në vitin 2010, CityRide ka qenë shërbimi kryesor i taksive në qytet. Ne mburremi me korrektësinë tonë, profesionalizmin e shoferëve dhe përkushtimin për sigurinë e klientit. Çdo udhëtim mbulohet nga sigurimi i plotë dhe gjurmimi GPS.">
+            Since our founding in 2010, CityRide has been the city's go-to taxi service. We take pride in our
+            punctuality, driver professionalism, and commitment to customer safety. Every ride is covered by full
+            insurance and GPS tracking.
+          </p>
+          <div class="trust-features">
+            <div class="trust-feature">
+              <div class="trust-feature-icon">✅</div>
+              <div>
+                <h4 data-en="Licensed & Insured Drivers" data-sq="Shoferë të Licencuar dhe të Siguruar">Licensed &
+                  Insured Drivers</h4>
+                <p data-en="All drivers are background-checked, licensed, and covered by comprehensive insurance."
+                  data-sq="Të gjithë shoferët janë të kontrolluar, të licencuar dhe të mbuluar nga sigurimi gjithëpërfshirës.">
+                  All drivers are background-checked, licensed, and covered by comprehensive insurance.</p>
+              </div>
+            </div>
+            <div class="trust-feature">
+              <div class="trust-feature-icon">📍</div>
+              <div>
+                <h4 data-en="Real-Time GPS Tracking" data-sq="Gjurmim GPS në Kohë Reale">Real-Time GPS Tracking</h4>
+                <p data-en="Know exactly where your taxi is at all times. Live location updates throughout your ride."
+                  data-sq="Dije saktësisht se ku është taksia juaj në çdo kohë. Përditësime live të lokacionit gjatë gjithë udhëtimit tuaj.">
+                  Know exactly where your taxi is at all times. Live location updates throughout your ride.</p>
+              </div>
+            </div>
+            <div class="trust-feature">
+              <div class="trust-feature-icon">⭐</div>
+              <div>
+                <h4 data-en="4.9 Star Customer Rating" data-sq="Vlerësim i Klientëve me 4.9 Yje">4.9 Star Customer
+                  Rating</h4>
+                <p data-en="Over 50,000 five-star reviews from satisfied regular and first-time customers."
+                  data-sq="Mbi 50,000 vlerësime me pesë yje nga klientë të rregullt dhe për herë të parë të kënaqur.">
+                  Over 50,000 five-star reviews from satisfied regular and first-time customers.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- AI CHAT WIDGET -->
+        <button class="ai-chat-toggle" id="aiChatToggle" aria-label="Open AI assistant">
+          <span class="chat-open-icon">🤖</span>
+          <span class="chat-close-icon">✕</span>
+        </button>
+        <div class="ai-chat-widget" id="aiChatWidget">
+          <div class="ai-chat-header">
+            <div class="ai-avatar">🤖</div>
+            <div class="ai-chat-header-info">
+              <h3 data-en="Max – CityRide AI" data-sq="Max – CityRide AI">Max – CityRide AI</h3>
+              <p data-en="Online · Ready to help" data-sq="Online · Gati për të ndihmuar">Online · Ready to help</p>
+            </div>
+          </div>
+          <div class="ai-messages" id="aiMessages"></div>
+          <div class="ai-chat-input">
+            <input type="text" id="aiInput" placeholder="Type your message…" data-en-placeholder="Type your message…"
+              data-sq-placeholder="Shkruani mesazhin tuaj…" autocomplete="off" />
+            <button class="ai-send-btn" id="aiSendBtn" aria-label="Send">➤</button>
+          </div>
+        </div>
+
+        <!-- FOOTER -->
+        <footer>
+          <div class="container">
+            <div class="footer-grid">
+              <div class="footer-brand">
+                <a href="index.html" class="nav-logo" style="margin-bottom: 20px;">
+                  <div class="logo-icon">🚕</div>
+                  <span class="logo-text">City<span>Ride</span></span>
+                </a>
+                <p data-en="Kosovo's unified mobility platform. We bridge the gap between private car owners and riders needing professional or peer-to-peer transport."
+                  data-sq="Platforma e unifikuar e lëvizjes në Kosovë. Ne mbulojmë hendekun midis pronarëve të makinave private dhe pasagjerëve që kanë nevojë për transport profesional ose peer-to-peer.">
+                  Kosovo's unified mobility platform. Fast, safe, and always reliable.
+                </p>
+              </div>
+              <div class="footer-col">
+                <h4 data-en="Platform" data-sq="Platforma">Platform</h4>
+                <ul>
+                  <li><a href="drive.html" data-en="Get a Drive" data-sq="Merr një Makinë">Get a Drive</a></li>
+                  <li><a href="ride.html" data-en="Get a Taxi" data-sq="Merr Taksi">Get a Taxi</a></li>
+                  <li><a href="reserve-event.html" data-en="Event Booking" data-sq="Rezervimi i Ngjarjeve">Event
+                      Booking</a></li>
+                </ul>
+              </div>
+              <div class="footer-col">
+                <h4 data-en="Support" data-sq="Mbështetja">Support</h4>
+                <ul>
+                  <li><a href="admin.html" data-en="Owner Dashboard" data-sq="Paneli i Pronarit">Owner Dashboard</a>
+                  </li>
+                  <li><a href="admin.html" data-en="Taxi Partners" data-sq="Partnerët Taksi">Taxi Partners</a></li>
+                  <li><a href="#" data-en="Help Center" data-sq="Qendra e Ndihmës">Help Center</a></li>
+                </ul>
+              </div>
+              <div class="footer-col">
+                <h4 data-en="Contact" data-sq="Kontakti">Contact</h4>
+                <ul>
+                  <li><a href="tel:+38344123456">📞 +383 (44) 123 456</a></li>
+                  <li><a href="mailto:info@cityride.com">✉️ info@cityride.com</a></li>
+                  <li><span data-en="📍 Prishtina, Kosovo" data-sq="📍 Prishtinë, Kosovë">📍 Prishtina, Kosovo</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="footer-bottom">
+              <p data-en="&copy; 2024 CityRide. All rights reserved."
+                data-sq="&copy; 2024 CityRide. Të gjitha të drejtat e rezervuara.">
+                &copy; 2024 CityRide. All rights reserved.
+              </p>
+            </div>
+          </div>
+        </footer>
+
+        <script src="weather.js"></script>
+        <script src="ai-agent.js"></script>
+        <script src="data.js"></script>
+        <script src="i18n.js"></script>
+        <script>
+          // Navbar scroll effect
+          const navbar = document.getElementById('navbar');
+          window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 40);
+          });
+
+          // Hamburger
+          const hamburger = document.getElementById('hamburger');
+          const navLinks = document.getElementById('navLinks');
+          hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+
+          // Hero scroll indicator fade
+          const heroScroll = document.getElementById('heroScroll');
+          window.addEventListener('scroll', () => {
+            heroScroll.style.opacity = window.scrollY > 80 ? 0 : 1;
+          });
+
+          // Animated counters
+          function animateCounter(el) {
+            const target = parseInt(el.dataset.target);
+            const duration = 1800;
+            const step = target / (duration / 16);
+            let current = 0;
+            const timer = setInterval(() => {
+              current = Math.min(current + step, target);
+              el.textContent = Math.round(current);
+              if (current >= target) clearInterval(timer);
+            }, 16);
+          }
+
+          const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+              if (e.isIntersecting) {
+                e.target.querySelectorAll('.stat-number').forEach(animateCounter);
+                observer.unobserve(e.target);
+              }
+            });
+          }, { threshold: 0.5 });
+
+          const statsGrid = document.querySelector('.stats-grid');
+          if (statsGrid) observer.observe(statsGrid);
+        </script>
+</body>
+
+</html>

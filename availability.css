@@ -1,0 +1,324 @@
+/* ============================================
+   AVAILABILITY.CSS
+   ============================================ */
+
+/* FILTER BAR */
+.filter-bar {
+    background: var(--dark-2);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 16px 0;
+    position: sticky;
+    top: 70px;
+    z-index: 100;
+}
+
+.filter-bar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.filter-stats {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+}
+
+.fstat {
+    color: rgba(255, 255, 255, 0.55);
+    font-weight: 500;
+}
+
+.fstat-val {
+    font-weight: 800;
+    color: var(--white);
+    font-size: 15px;
+}
+
+.fstat:first-child .fstat-val {
+    color: var(--green);
+}
+
+.fstat:nth-child(3) .fstat-val {
+    color: var(--red);
+}
+
+.fstat-divider {
+    color: rgba(255, 255, 255, 0.15);
+    font-size: 16px;
+}
+
+.filter-controls {
+    display: flex;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 10px;
+    padding: 4px;
+}
+
+.filter-btn {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.5);
+    padding: 6px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: 'Inter', sans-serif;
+}
+
+.filter-btn:hover {
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.filter-btn.active {
+    background: var(--yellow);
+    color: var(--black);
+}
+
+/* TAXI GRID */
+.taxi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+}
+
+/* TAXI CARD */
+.taxi-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.taxi-card.available {
+    border-color: rgba(16, 185, 129, 0.2);
+}
+
+.taxi-card.busy {
+    border-color: rgba(239, 68, 68, 0.15);
+}
+
+.taxi-card.available:hover {
+    border-color: rgba(16, 185, 129, 0.5);
+    box-shadow: 0 8px 40px rgba(16, 185, 129, 0.1);
+}
+
+.taxi-card.busy:hover {
+    border-color: rgba(239, 68, 68, 0.35);
+    box-shadow: 0 8px 40px rgba(239, 68, 68, 0.07);
+}
+
+/* Card status strip */
+.taxi-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+}
+
+.taxi-card.available::before {
+    background: linear-gradient(90deg, var(--green), transparent);
+}
+
+.taxi-card.busy::before {
+    background: linear-gradient(90deg, var(--red), transparent);
+}
+
+.taxi-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 6px;
+}
+
+.taxi-id-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.taxi-cab-icon {
+    font-size: 28px;
+    width: 48px;
+    height: 48px;
+    background: rgba(246, 201, 14, 0.08);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.taxi-id {
+    font-family: 'Outfit', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: -0.5px;
+}
+
+.taxi-driver {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.45);
+    font-weight: 500;
+    margin-top: 2px;
+}
+
+/* Location link */
+.taxi-location {
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 10px;
+    padding: 0;
+}
+
+.location-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 12px 14px;
+    border-radius: 10px;
+    transition: var(--transition);
+}
+
+.location-link:hover {
+    background: rgba(246, 201, 14, 0.08);
+    color: var(--yellow);
+}
+
+.loc-icon {
+    font-size: 16px;
+}
+
+.loc-arrow {
+    margin-left: auto;
+    font-size: 12px;
+    opacity: 0.4;
+    transition: var(--transition);
+}
+
+.location-link:hover .loc-arrow {
+    opacity: 1;
+    transform: translate(2px, -2px);
+}
+
+/* Busy info */
+.taxi-busy-info {
+    background: rgba(239, 68, 68, 0.05);
+    border: 1px solid rgba(239, 68, 68, 0.12);
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.busy-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+}
+
+.busy-label {
+    color: rgba(255, 255, 255, 0.45);
+    font-weight: 500;
+}
+
+.busy-val {
+    color: var(--white);
+    font-weight: 600;
+    text-align: right;
+    max-width: 180px;
+}
+
+.eta-badge {
+    background: rgba(239, 68, 68, 0.15);
+    color: var(--red);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    padding: 2px 10px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Card footer */
+.taxi-card-footer {
+    margin-top: auto;
+}
+
+.busy-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 10px;
+    padding: 12px 16px;
+}
+
+.busy-cta-text {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: 500;
+}
+
+/* NO TAXIS */
+.no-taxis {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.no-taxis-icon {
+    font-size: 56px;
+    margin-bottom: 20px;
+}
+
+.no-taxis h3 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.no-taxis p {
+    color: rgba(255, 255, 255, 0.45);
+}
+
+/* SPIN ANIMATION */
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .filter-bar-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .taxi-grid {
+        grid-template-columns: 1fr;
+    }
+}
